@@ -29,7 +29,8 @@ None yet.
 
 - [Packs, slot records and replay](../PACKS.md)
 - [Contract, slots without a model](../CONTRACT.md)
+- [Cheap-model parity, 2026-12-08](../research/cheap-model-parity-2026-12-08.md)
 
 ## Open questions
 
-- The documents name a small local model as the intelligence floor but hold no measured comparison of a cheap model against an expensive one, so parity is unmeasured.
+- A measurement of 2026-12-08 (`docs/research/cheap-model-parity-2026-12-08.md`) found sonnet equal to opus under Baka (27 of 27 exact, 27% cheaper) and haiku not yet (6 of 27 applies refused on a slot over its limit). Local small models, constrained decoding and a real catalog are not measured.
