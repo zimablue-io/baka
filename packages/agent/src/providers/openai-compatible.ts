@@ -70,7 +70,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
 		}
 
 		const response = await fetchWithTimeout(url, body, this.config, request)
-		let text = response.choices?.[0]?.message?.content
+		let text: unknown = response.choices?.[0]?.message?.content
 		// Gemma 4 (and similar) can spend the whole budget on
 		// `reasoning_content` and leave `content` empty. One retry
 		// with thinking off is enough to get JSON.
@@ -87,39 +87,34 @@ export class OpenAICompatibleProvider implements LLMProvider {
 			}
 		}
 
-		// Parse and validate. If parsing fails, retry once with a repair message.
-		let parsed: unknown
-		try {
-			parsed = JSON.parse(text)
-		} catch (err) {
-			const repaired = await tryRepair(url, body, this.config, request, text, err)
-			parsed = repaired
-		}
-
-		const validation = schema.safeParse(parsed)
-		if (!validation.success) {
-			const repaired = await tryRepair(url, body, this.config, request, text, validation.error)
-			const retry = schema.safeParse(repaired)
-			if (!retry.success) {
+		let answer: string = text
+		// Parse and validate. A response that fails is sent back with what exactly was wrong, up to MAX_REPAIRS times.
+		for (let repairs = 0; ; repairs++) {
+			let problem: string
+			try {
+				const parsed: unknown = JSON.parse(answer)
+				const validation = schema.safeParse(parsed)
+				if (validation.success) {
+					return { content: validation.data as T, usage: toUsage(response.usage), raw: response }
+				}
+				problem = describeSchemaFailure(validation.error, parsed)
+			} catch (err) {
+				if (err instanceof SyntaxError) problem = `the response is not valid JSON: ${err.message}`
+				else throw err
+			}
+			if (repairs === MAX_REPAIRS) {
 				throw makeError(
 					BAKA_EXIT_CODE.UNAVAILABLE,
-					`openai-compatible: response did not match schema after one repair attempt: ${retry.error.message}`,
+					`openai-compatible: response did not match schema after ${MAX_REPAIRS} repair attempts: ${problem}`,
 				)
 			}
-			return {
-				content: retry.data as T,
-				usage: toUsage(response.usage),
-				raw: response,
-			}
-		}
-
-		return {
-			content: validation.data as T,
-			usage: toUsage(response.usage),
-			raw: response,
+			answer = await tryRepair(url, body, this.config, request, answer, problem)
 		}
 	}
 }
+
+/** How many times a response that fails the schema is sent back to the model with the failure spelled out. */
+const MAX_REPAIRS = 2
 
 // ---------------------------------------------------------------------------
 // HTTP
@@ -171,41 +166,59 @@ async function fetchWithTimeout(
 
 async function tryRepair(
 	url: string,
-	_body: Record<string, unknown>,
+	body: Record<string, unknown>,
 	config: ResolvedLLMConfig,
 	request: LLMRequest,
 	previousText: string,
-	previousError: unknown,
-): Promise<unknown> {
-	const message = previousError instanceof Error ? previousError.message : String(previousError)
+	problem: string,
+): Promise<string> {
 	const repairMessages: LLMMessage[] = [
 		...request.messages,
 		{ role: "assistant", content: previousText },
 		{
 			role: "user",
 			content:
-				`The previous response did not match the required JSON schema. ` +
-				`Error: ${message}\n` +
+				`The previous response did not match the required JSON schema.\n${problem}\n` +
 				`Respond with a single valid JSON object that satisfies the schema. No prose, no markdown fences.`,
 		},
 	]
-	const repairBody: Record<string, unknown> = {
-		..._body,
-		messages: repairMessages.map(toWireMessage),
-	}
-	const res = await fetchWithTimeout(url, repairBody, config, request)
+	const res = await fetchWithTimeout(url, { ...body, messages: repairMessages.map(toWireMessage) }, config, request)
 	const text = res.choices?.[0]?.message?.content
-	if (typeof text !== "string") {
+	if (typeof text !== "string" || text.trim() === "") {
 		throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, "openai-compatible: repair attempt returned empty content")
 	}
-	try {
-		return JSON.parse(text)
-	} catch (err) {
-		throw makeError(
-			BAKA_EXIT_CODE.UNAVAILABLE,
-			`openai-compatible: repair attempt did not return valid JSON: ${err instanceof Error ? err.message : String(err)}`,
-		)
+	return text
+}
+
+/**
+ * What a model needs to fix its answer: every failing field by path, what was found there, and what the schema
+ * wants. A length that is too long is stated with the measured length, the limit and a target below the limit,
+ * because "expected at most 400 characters" alone does not stop a small model from writing 550.
+ */
+function describeSchemaFailure(error: z.ZodError, answer: unknown): string {
+	const lines = error.issues.map((issue) => {
+		const where = issue.path.length > 0 ? `"${issue.path.join(".")}"` : "the response"
+		const found = valueAt(answer, issue.path)
+		if (issue.code === "too_big" && issue.origin === "string" && typeof found === "string") {
+			const limit = Number(issue.maximum)
+			const target = Math.max(1, Math.floor(limit * 0.8))
+			return `- ${where} is ${found.length} characters; the limit is ${limit}. Cut at least ${found.length - target} characters, for example whole sentences that matter least, so it ends up at most ${target} characters long.`
+		}
+		if (issue.code === "too_big" && issue.origin === "array" && Array.isArray(found)) {
+			return `- ${where} has ${found.length} items; the limit is ${Number(issue.maximum)}. Return at most ${Number(issue.maximum)} items.`
+		}
+		return `- ${where}: ${issue.message}`
+	})
+	return `Problems:\n${lines.join("\n")}`
+}
+
+function valueAt(root: unknown, path: ReadonlyArray<PropertyKey>): unknown {
+	let at: unknown = root
+	for (const key of path) {
+		if (at === null || typeof at !== "object") return undefined
+		at = (at as Record<PropertyKey, unknown>)[key]
 	}
+	return at
 }
 
 // ---------------------------------------------------------------------------

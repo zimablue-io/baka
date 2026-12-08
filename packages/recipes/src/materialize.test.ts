@@ -1,9 +1,9 @@
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { BAKA_DEFAULT_WORKER_MODEL } from "@baka/protocol"
+import { BAKA_DEFAULT_WORKER_MODEL, type LLMProvider, type LLMRequest, type SlotDecl } from "@baka/protocol"
 import { afterEach, describe, expect, it } from "vitest"
-import { applyPlan, planTemplates } from "./materialize.js"
+import { applyPlan, fillSlot, planTemplates } from "./materialize.js"
 import { createDiskSlotStore, createMemorySlotStore, writeSlotCache } from "./slot-cache.js"
 import { canonicalJson, hashBytes, slotCacheKey } from "./slots.js"
 
@@ -151,5 +151,38 @@ describe("applyPlan", () => {
 		const done = applyPlan(dir, plan)
 		expect(done).toEqual({ created: ["note.md"], createdDirs: [], overwritten: [] })
 		expect(existsSync(join(dir, "note.md"))).toBe(true)
+	})
+})
+
+describe("fillSlot", () => {
+	const ask = async (slot: SlotDecl): Promise<string> => {
+		let prompt = ""
+		const provider: LLMProvider = {
+			name: "fake",
+			chat: async <T>(request: LLMRequest) => {
+				prompt = request.messages.find((m) => m.role === "user")?.content ?? ""
+				const value = slot.kind === "list" ? ["a"] : slot.kind === "json" ? {} : "ok"
+				return { content: { value } as T, usage: { promptTokens: 0, completionTokens: 0 }, raw: null }
+			},
+			validateConfig: () => {},
+		}
+		await fillSlot(slot, {}, provider, "m")
+		return prompt
+	}
+	const slot = (kind: SlotDecl["kind"], max?: number): SlotDecl => ({ id: "s", kind, hint: "h", file: "f.hbs", max })
+
+	it("states a prose cap in characters with a target below it", async () => {
+		expect(await ask(slot("prose", 400))).toContain(
+			"limit: at most 400 characters, spaces included (a longer value is rejected); aim for about 320",
+		)
+	})
+
+	it("states a list cap in items", async () => {
+		expect(await ask(slot("list", 5))).toContain("limit: at most 5 items")
+	})
+
+	it("states no limit for a json slot, which the schema does not cap, or when there is none", async () => {
+		expect(await ask(slot("json", 10))).not.toContain("limit:")
+		expect(await ask(slot("prose"))).not.toContain("limit:")
 	})
 })

@@ -107,6 +107,45 @@ function slotFill(body, text) {
 	}
 }
 
+/**
+ * Answers a chat request from an OpenAI-compatible server (llama.cpp, vLLM, Ollama) instead of `claude -p`: the
+ * request goes on as Baka made it, so the server's own constrained decoding applies. With `constrain: false` the
+ * schema is put into the prompt and `response_format` is dropped, which is how the Claude models are asked.
+ * Nothing is billed: a local model costs nothing per call.
+ */
+export function endpointResponder({ baseUrl, model, constrain = true, timeoutMs = 600_000 }) {
+	return async (body) => {
+		const sent = { ...body, model, stream: false }
+		if (!constrain) {
+			const { system, prompt } = toClaudePrompt(body)
+			sent.messages = [
+				{ role: "system", content: system },
+				{ role: "user", content: prompt },
+			]
+			delete sent.response_format
+		}
+		const started = Date.now()
+		const res = await fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body: JSON.stringify(sent),
+			signal: AbortSignal.timeout(timeoutMs),
+		})
+		const doc = await res.json().catch(() => null)
+		const text = doc?.choices?.[0]?.message?.content
+		if (!res.ok || typeof text !== "string") {
+			throw new Error(`endpoint ${res.status}: ${JSON.stringify(doc).slice(0, 300)}`)
+		}
+		return {
+			text,
+			costUsd: 0,
+			inputTokens: doc.usage?.prompt_tokens ?? 0,
+			outputTokens: doc.usage?.completion_tokens ?? 0,
+			ms: Date.now() - started,
+		}
+	}
+}
+
 export async function startShim({ model, effort, respond }) {
 	const ledger = []
 	const server = createServer((req, res) => {

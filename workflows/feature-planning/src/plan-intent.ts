@@ -39,29 +39,6 @@ export async function featurePlanningWorkflow(
 
 	const plan = planningResult.output
 
-	// Cross-pack recipe-id collision refusal (architecture decision 12):
-	// when two DIFFERENT packs export the same recipe id, any step that
-	// references the ambiguous id would run an indeterminate pack's
-	// recipe, so the plan is refused and names every pack that exports it.
-	const collisions = registry.recipeIdCollisions()
-	const refusals: string[] = []
-	for (const step of plan.resolvedSteps) {
-		const offenders = collisions.get(step.recipe)
-		if (offenders) {
-			refusals.push(
-				`[plan] refused: recipe id "${step.recipe}" is exported by multiple packs (${offenders
-					.map((m) => `"${m}"`)
-					.join(", ")}); remove one of the conflicting packs or rename the recipe`,
-			)
-		}
-	}
-	if (refusals.length > 0) {
-		state.status = ENGINE_STATUS.FAILED
-		state.logs.push(...refusals)
-		state.executionPlan.steps = []
-		return state
-	}
-
 	state.executionPlan.steps = plan.resolvedSteps
 	state.logs.push(`[plan] resolved ${plan.resolvedSteps.length} step(s)`)
 	state.status = ENGINE_STATUS.SUCCESS

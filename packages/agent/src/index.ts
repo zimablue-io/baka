@@ -5,6 +5,7 @@ import {
 	BAKA_EXIT_CODE,
 	BAKA_PROJECT_PATHS,
 	bakaHomeDir,
+	normalizeParams as checkRecipeParams,
 	type LLMMessage,
 	type LLMProvider,
 	type LLMRequest,
@@ -291,6 +292,10 @@ export function createOrchestratePlanningStep(
 						content:
 							"You are the baka Orchestrator. You decompose a user intent into a sequence of steps. " +
 							"You may only use packs and recipes that appear in the provided pack catalog. " +
+							"Copy values from the intent exactly as written, including punctuation. " +
+							"Give a param only when the intent states its value or the recipe requires it; leave every other param out; where a default is listed it is applied for you. Never make up a value the intent does not give, such as a description. " +
+							"Plan exactly what the intent asks for and nothing more: add a step only for something the intent names or clearly requires, " +
+							"and never add steps for good practice the intent did not ask for. One recipe already covers its own files, so do not add a second recipe for them. " +
 							"Each step is {id, pack, recipe, params} where params is a flat object whose keys are the exact param names declared in the catalog. " +
 							"Param values are JSON primitives (string, number, boolean) or arrays of strings. " +
 							'Do not wrap values in extra objects (e.g. {"name": {"value": "x"}} is wrong; {"name": "x"} is right). ' +
@@ -310,8 +315,30 @@ export function createOrchestratePlanningStep(
 					temperature: 0.0,
 				}
 
-				const response = await provider.chat<ResolvedPlan>(request)
-				const normalized = normalizePlan(response.content)
+				let response = await provider.chat<ResolvedPlan>(request)
+				let normalized = normalizePlan(response.content)
+				// A plan that names a pack, recipe or param the catalog does not have is sent back with what is wrong,
+				// before anything runs; a small model that copied a type ("string") in place of a param name fixes it
+				// from that one line. A plan still wrong after two tries goes on as it is and is refused where it runs.
+				for (let tries = 0; tries < MAX_PLAN_REPAIRS; tries++) {
+					const problems = planProblems(normalized, input.availablePacks)
+					if (problems.length === 0) break
+					messages.push(
+						{ role: "assistant", content: JSON.stringify(response.content) },
+						{
+							role: "user",
+							content:
+								`That plan has problems:\n${problems.map((p) => `- ${p}`).join("\n")}\n` +
+								"Respond with the corrected full plan as a single JSON object. Param keys are the declared param names.",
+						},
+					)
+					try {
+						response = await provider.chat<ResolvedPlan>({ ...request, messages: [...messages] })
+					} catch {
+						break // the first plan stands; a failed repair must not lose it
+					}
+					normalized = normalizePlan(response.content)
+				}
 				return {
 					success: true,
 					output: normalized,
@@ -336,6 +363,38 @@ export function createOrchestratePlanningStep(
 	}
 }
 
+/** How many times a plan with an unknown pack, recipe or param is sent back to the model. */
+const MAX_PLAN_REPAIRS = 2
+
+/** What is wrong with a plan against the catalog, one line per step; empty when every step fits. */
+function planProblems(plan: ResolvedPlan, packs: readonly PackManifest[]): string[] {
+	const problems: string[] = []
+	for (const step of plan.resolvedSteps) {
+		const pack = packs.find((m) => m.name === step.pack)
+		if (!pack) {
+			problems.push(
+				`step ${step.id}: pack "${step.pack}" is not in the catalog; the packs are ${packs.map((m) => m.name).join(", ")}`,
+			)
+			continue
+		}
+		const recipe = pack.recipes.find((r) => r.id === step.recipe)
+		if (!recipe) {
+			problems.push(
+				`step ${step.id}: pack ${pack.name} has no recipe "${step.recipe}"; its recipes are ${pack.recipes.map((r) => r.id).join(", ")}`,
+			)
+			continue
+		}
+		const checked = checkRecipeParams(recipe.params, step.params as Record<string, unknown>)
+		if (!checked.ok) {
+			const declared = recipe.params.map((p) => p.name).join(", ") || "(none)"
+			problems.push(
+				`step ${step.id} (${pack.name}/${recipe.id}): ${checked.message}; the declared params are ${declared}`,
+			)
+		}
+	}
+	return problems
+}
+
 function buildPlanningPrompt(intent: string, packs: PackManifest[]): string {
 	const catalog = packs
 		.map((m) => {
@@ -343,7 +402,11 @@ function buildPlanningPrompt(intent: string, packs: PackManifest[]): string {
 				.map((a) => {
 					const paramList = a.params
 						.map((p) => {
-							const req = p.required ? " (required)" : ""
+							const req = p.required
+								? " (required)"
+								: p.default !== undefined
+									? ` (optional, default ${JSON.stringify(p.default)})`
+									: " (optional)"
 							const enumHint = p.enumValues ? ` one of [${p.enumValues.join(", ")}]` : ""
 							return `        - ${p.name}: ${p.type}${enumHint}${req} -- ${p.description}`
 						})
@@ -358,7 +421,7 @@ function buildPlanningPrompt(intent: string, packs: PackManifest[]): string {
 					)
 				})
 				.join("\n")
-			return `  pack: ${m.name} v${m.version}\n    description: ${m.description || "(no description)"}\n    recipes:\n${recipes}`
+			return `  pack: ${m.name}\n    version: ${m.version}\n    description: ${m.description || "(no description)"}\n    recipes:\n${recipes}`
 		})
 		.join("\n\n")
 
@@ -415,7 +478,8 @@ function normalizePlan(plan: ResolvedPlan): ResolvedPlan {
 	return {
 		resolvedSteps: plan.resolvedSteps.map((step) => ({
 			id: step.id,
-			pack: step.pack,
+			// A pack is named without its version; a model that copied "web v0.1.0" from the catalog means "web".
+			pack: step.pack.replace(/ v\d\S*$/, ""),
 			recipe: step.recipe,
 			params: normalizeParams(step.params as Record<string, unknown>),
 		})),

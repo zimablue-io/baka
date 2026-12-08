@@ -28,4 +28,4 @@ None yet.
 
 ## Open questions
 
-- The cost claim holds for sonnet against opus and not yet for haiku, on easy tasks (`docs/research/cheap-model-parity-2026-12-08.md`).
+- The cost claim holds on easy tasks for sonnet, haiku and two local models, and on 10 tasks of one real catalog for haiku and a 12B local model (`docs/research/cheap-model-parity-fixes-2026-12-08.md`). Vague intents and slot-heavy catalogs are not measured.

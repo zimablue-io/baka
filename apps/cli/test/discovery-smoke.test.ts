@@ -439,30 +439,27 @@ describe("VAL-FOUND-056 deterministic output", () => {
 })
 
 // ===========================================================================
-// VAL-FOUND-063  cross-pack recipe-id collision refused at plan time
+// VAL-FOUND-063  a recipe id exported by two packs is planned by the pack the step names
 // ===========================================================================
 
-describe("VAL-FOUND-063 recipe-id collision refusal", () => {
-	it("discovery succeeds but a plan referencing the ambiguous recipe id is refused naming both packs", async () => {
+describe("VAL-FOUND-063 recipe id exported by two packs", () => {
+	it("discovery lists both packs and a plan whose step names one of them is accepted", async () => {
 		const fakeHome = makeEmptyDir("baka-f063-home-")
 		const project = makeEmptyDir("baka-f063-proj-")
 		writeFixturePack(join(project, ".baka", "packs", "mod-a"), "mod-a", { recipeIds: ["collide"] })
 		writeFixturePack(join(project, ".baka", "packs", "mod-b"), "mod-b", { recipeIds: ["collide"] })
 
-		// Discovery itself succeeds: both packs listed.
 		const list = await spawnCli({ argv: ["list-packs", "--json"], cwd: project, fakeHome })
 		expect(list.code, list.stderr).toBe(0)
 		expect(packNames(list.stdout)).toEqual(["mod-a", "mod-b"])
 
-		// A plan referencing the ambiguous recipe id is refused.
-		const llm = await startFakeLLM(planReferencing("mod-a", "collide"))
+		const llm = await startFakeLLM(planReferencing("mod-b", "collide"))
 		seedWorkerConfig(fakeHome, llm.url)
-		const plan = await spawnCli({ argv: ["plan", "run the colliding recipe", "--json"], cwd: project, fakeHome })
-		expect(plan.code, `expected non-zero exit, got ${plan.code}: ${plan.stdout}`).not.toBe(0)
+		const plan = await spawnCli({ argv: ["plan", "run the shared recipe", "--json"], cwd: project, fakeHome })
+		expect(plan.code, `expected exit 0, got ${plan.code}: ${plan.stdout}`).toBe(0)
 		const planJson = parseJson(plan.stdout)
-		expect(planJson.status).toBe("FAILED")
-		const logs = planJson.logs as string[]
-		const refusal = logs.find((l) => l.includes("collide") && l.includes("mod-a") && l.includes("mod-b"))
-		expect(refusal, `expected a refusal naming both packs in ${JSON.stringify(logs)}`).toBeDefined()
+		expect(planJson.status).toBe("SUCCESS")
+		const steps = planJson.steps as Array<{ pack: string; recipe: string }>
+		expect(steps[0]).toMatchObject({ pack: "mod-b", recipe: "collide" })
 	})
 })

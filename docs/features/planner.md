@@ -2,9 +2,9 @@
 
 ## Summary
 
-`baka plan` takes an intent and the full catalog and returns a plan of recipe steps. The plan is validated against a schema, and a step that names a recipe not in the catalog is a hard error, so the planner is a fuzzy picker over declared recipes and never the product.
+`baka plan` takes an intent and the full catalog and returns a plan of recipe steps. The plan is validated against a schema, and a step that names a recipe not in the catalog is a hard error, so the planner is a fuzzy picker over declared recipes and never the product. A plan that names a pack, recipe or param the catalog lacks is sent back to the model with the declared names, up to twice, before it is saved. Steps name their pack, so two packs may export the same recipe id.
 
-Evidence: `apps/cli/src/commands/plan.ts`, `workflows/feature-planning/src/plan-intent.ts`, `docs/PHILOSOPHY.md`.
+Evidence: `apps/cli/src/commands/plan.ts`, `workflows/feature-planning/src/plan-intent.ts`, `packages/agent/src/index.ts`, `docs/PHILOSOPHY.md`.
 
 ## Goals
 

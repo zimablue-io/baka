@@ -1,5 +1,7 @@
 # Can a cheap model do Baka's work? A measurement, 2026-12-08
 
+*Follow-up: [Making small models finish](cheap-model-parity-fixes-2026-12-08.md) fixes the failures found here and measures local models and a real catalog. The numbers below are those of the first run.*
+
 Baka's thesis: the templates fix the structure, so the model only picks recipes and fills small slots, and a cheaper model should match an expensive one. Until now nothing measured it. This is the first measurement. It covers Claude haiku, sonnet and opus only.
 
 ## Result
@@ -17,7 +19,7 @@ A prompt change does not fix haiku's slot overshoot. I tried the slot request wi
 
 - **Arms.** *With Baka*: the shipped `baka plan --save` and `baka apply` against the catalog, the model choosing recipes and filling slots. *Without Baka*: the same intent, the model returns every file's path and content as JSON.
 - **Models.** `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`, called as headless `claude -p` with no tools, with Baka's own system text and the JSON schema as the system prompt (the free arm gets a short system line). `scripts/bench/shim.mjs` presents that as an OpenAI-compatible endpoint so Baka needs no change. `claude -p` also loads this account's settings and hooks.
-- **Tasks.** 9 intents, each with explicit values so a plan is right or wrong: license, README, gitignore and editorconfig, Node CI, security policy, TypeScript library, About page (one slot), theme (params only) and a three-recipe task with two slotted recipes. The catalog is the shipped `starter` pack plus `scripts/bench/catalog` (3 recipes, 3 slots; the demo packs cannot be planned because three of them export a recipe called `write` and a plan refuses that).
+- **Tasks.** 9 intents, each with explicit values so a plan is right or wrong: license, README, gitignore and editorconfig, Node CI, security policy, TypeScript library, About page (one slot), theme (params only) and a three-recipe task with two slotted recipes. The catalog is the shipped `starter` pack plus `scripts/bench/catalog` (3 recipes, 3 slots; the demo packs could not be planned then, because three of them export a recipe called `write` and a plan refused that; it no longer does).
 - **Trials.** 3 per model, task and arm: 162 scored runs.
 - **Scoring.** *Plan exactly right*: same recipes and params as the gold plan, in any order. *Tree equals gold*: the project equals the tree Baka's templates write for the gold plan, once each slot's filled text is replaced by a marker. *Asked-for content present*: per-task checks (for example LICENSE holds "MIT License", "Acme Ltd" and "2026"). The free arm is also given the project's file layout, so path guessing is not what it is graded on. *Lines shared*: F1 of trimmed lines against the gold tree, per file.
 - **Checked without a model.** `pnpm bench:selfcheck` runs the bench with stand-ins for the model that give known answers (right plan, right plan with awkward slot text, wrong plan). It fails unless the scores come out as they must.
