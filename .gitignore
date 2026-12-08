@@ -66,3 +66,16 @@ packs/**/out/
 
 # Releases
 **/release/
+
+# Nagare (flows.json is the project's own record, so it is committed)
+.nagare/config.local.json
+.nagare/comments.json
+.nagare/comment-events.jsonl
+.nagare/comments.json.lock
+.nagare/comments.json.*.tmp
+.nagare/flows.json.lock
+.nagare/flows.json.*.tmp
+.nagare/index.json
+.nagare/index.json.lock
+.nagare/index.json.*.tmp
+.nagare/screens/
