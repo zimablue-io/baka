@@ -7,7 +7,7 @@ The first measurement (`cheap-model-parity-2026-12-08.md`) found sonnet equal to
 - **Haiku now finishes every run.** 27 of 27 exact trees on the bench's own catalog (it was 19 of 27), at $0.0009 a task, one model call and about 5 seconds a run.
 - **A 12B local model matches it.** `gemma-4-12B` through llama.cpp on the Mac mini: 27 of 27 exact plans and trees (24 of 27 trees before the planner fixes).
 - **A 4B local model also gets the trees right.** `gemma-4-E4B`: 27 of 27 gold trees, measured before the planner fixes (every plan was right except for a version suffix on the pack name, now removed). Without Baka the same model had the asked-for content in 19 of 27 runs and the right file paths in 8 of 27.
-- **It holds on a real catalog.** On the module catalog of the project that owns Baka (13 packs, 29 recipes, 10 tasks), haiku and the 12B model each got 30 of 30 gold trees.
+- **It holds on a real catalog.** On the module catalog of the project that owns Baka (13 packs, 29 recipes, 10 tasks), haiku and the 12B model each got 30 of 30 gold trees, and the 4B model 27 of 30.
 - **The same tree every time.** With Baka, a task's tree is identical across trials for every task and model above. Without Baka it was identical for 0 of 9 tasks on both local models.
 
 ## What was wrong, and the fix
@@ -40,13 +40,15 @@ With Baka, "tree equals gold" counts runs whose project equals the tree Baka's t
 | gemma-4-E4B, schema in the request | bench | before the planner fixes | 27 | 56% (version suffix) | 100% (27/27) |
 | haiku | real catalog | final | 30 | 87% (defaults spelled out) | 100% (30/30) |
 | gemma-4-12B | real catalog | final | 30 | 100% | 100% (30/30) |
-E4B_ROW
+| gemma-4-E4B | real catalog | final | 30 | 80% | 90% (27/30) |
 
 "Before the planner fixes" is commit `05e1829` (the slot fixes only); "after" is `9af5001`; "final" is the last commit of this change. The 12B and E4B bench rows were not rerun after the last prompt change (the param-omission sentence), because it only changes what the model leaves out; haiku was.
 
 Without Baka (the model writes every file itself), on the bench's catalog: gemma-12B had the asked-for content in 17 of 27 runs, gemma-E4B in 19 of 27, and no task had the same tree in all three trials. Local models are about 8 s (E4B) to 40 s (12B) a task with Baka, against 32 s to 60 s without.
 
 ## What this does not show
+
+- **The 4B model picked the wrong recipe once, and nothing flagged it.** On the real catalog, "Scaffold a library package called queue-core" went to `agents-scaffold/scaffold` in all 3 trials (the right one is `ts-package/scaffold`). Nine packs have a recipe called `scaffold` and their descriptions do not tell a small model apart. The apply finished and wrote agent documents instead of a package. A plan cannot know the intent was misread; a catalog whose recipe descriptions name the thing they write would help, and that is not done.
 
 - **The three 12B failures in the schema-in-the-prompt run were not rerun.** They were slot text over its cap after two repairs (3 runs, 536 characters against 400), a dropped period (3) and the type-as-key param (3). The last two are fixed since; the slot overshoot is not: a model that gets no help from constrained decoding can still stay over its cap. Servers that enforce `maxLength` while decoding (llama.cpp with `response_format`) did not show it.
 - **Two intents were reworded after seeing results.** `ts-library` and `api-and-route` on the real catalog ended a value with the sentence's period or ran two ideas into one, and haiku's 5 misses there were that wording, not the model; after rewording, the 8 other tasks had 24 of 24 gold trees and the 2 reworded ones 6 of 6. The final run of all 10 tasks is the 30 of 30 above.
