@@ -2,43 +2,43 @@
   {
     "id": "flow:fad4cc79cf30",
     "name": "Fill an open slot, by hand or by a model",
-    "intent": "Where a template leaves a gap, the run stops and says what is open, writes nothing, and runs again once a person or a model has filled it.",
+    "intent": "Where a template leaves a gap, a run that has no value for it stops, says what is open and writes nothing; it runs through once a person or a model supplies the value.",
     "steps": [
       {
-        "nodeId": "@baka/cli::apps/cli/src/commands/run.ts::reportOpenSlots",
-        "name": "The run stops on an open slot",
-        "intent": "The command lists each open slot with how to fill it, and nothing is written."
-      },
-      {
         "nodeId": "@baka/cli::apps/cli/src/commands/run.ts::parseSlotValues",
-        "name": "A person gives the values",
-        "intent": "--slot, a slots file or a model supply each value.",
+        "name": "The person gives values",
+        "intent": "--slot id=value or a slots file supplies values for the call.",
         "expect": {
           "file": "apps/cli/src/commands/run.ts",
           "export": "parseSlotValues"
         }
       },
       {
+        "nodeId": "@baka/recipes::packages/recipes/src/materialize.ts::planTemplates",
+        "name": "The plan looks for each value",
+        "intent": "A slot with a value is filled; with a model configured the rest are asked of it; with neither, the plan stops with the slots that are open before anything is written.",
+        "expect": {
+          "file": "packages/recipes/src/materialize.ts",
+          "export": "planTemplates"
+        }
+      },
+      {
         "nodeId": "@baka/recipes::packages/recipes/src/materialize.ts::fillSlot",
-        "name": "Fill the slot",
-        "intent": "A value, or a model's answer, fills one slot.",
+        "name": "A model fills a slot",
+        "intent": "When a model is given, it is asked for one slot and its answer is kept for the next run.",
         "expect": {
           "file": "packages/recipes/src/materialize.ts",
           "export": "fillSlot"
         }
       },
       {
-        "nodeId": "@baka/recipes::packages/recipes/src/run-recipe.ts::runRecipe",
-        "name": "Run again",
-        "intent": "With every slot filled the same plan is written.",
-        "expect": {
-          "file": "packages/recipes/src/run-recipe.ts",
-          "export": "runRecipe"
-        }
+        "nodeId": "@baka/cli::apps/cli/src/commands/run.ts::reportOpenSlots",
+        "name": "The command says what is open",
+        "intent": "Each open slot is printed with how to fill it, and nothing was written."
       }
     ],
     "createdAt": "2026-12-08T13:02:49.211Z",
-    "updatedAt": "2026-12-08T13:02:49.211Z",
+    "updatedAt": "2026-12-08T13:14:36.456Z",
     "key": "baka:fill-an-open-slot"
   },
   {
@@ -49,7 +49,7 @@
       {
         "nodeId": "@baka/cli::apps/cli/src/commands/install.ts::runInstallCommand",
         "name": "Name the pack",
-        "intent": "The command reads the spec: a registry name, a version or a source.",
+        "intent": "The command reads the spec (a registry name, a version or a source), checks the download against its sha256 and installs the pack where the project reads packs.",
         "expect": {
           "file": "apps/cli/src/commands/install.ts",
           "export": "runInstallCommand"
@@ -57,13 +57,22 @@
       },
       {
         "nodeId": "@baka/cli::apps/cli/src/commands/install.ts::fetchPackDetail",
-        "name": "Ask the registry for it",
-        "intent": "The pack's details and files are fetched and checked."
+        "name": "Find the latest version",
+        "intent": "For a name given without a version, the registry is asked for its latest."
+      },
+      {
+        "nodeId": "@baka/cli::apps/cli/src/lib/registry-client.ts::downloadTarball",
+        "name": "Download it",
+        "intent": "The pack's tarball is downloaded from the registry.",
+        "expect": {
+          "file": "apps/cli/src/lib/registry-client.ts",
+          "export": "downloadTarball"
+        }
       },
       {
         "nodeId": "@baka/cli::apps/cli/src/commands/run.ts::runListPacksCommand",
-        "name": "See the recipes",
-        "intent": "The installed pack's recipes are listed for the project.",
+        "name": "See it installed",
+        "intent": "A separate command lists the installed packs with their versions and how many recipes each has.",
         "expect": {
           "file": "apps/cli/src/commands/run.ts",
           "export": "runListPacksCommand"
@@ -71,36 +80,27 @@
       }
     ],
     "createdAt": "2026-12-08T13:02:49.930Z",
-    "updatedAt": "2026-12-08T13:02:49.930Z",
+    "updatedAt": "2026-12-08T13:14:37.188Z",
     "key": "baka:install-a-pack"
   },
   {
     "id": "flow:a94ccaeb7175",
-    "name": "Say what you want, review the plan, apply it",
-    "intent": "A person or an agent states an intent, gets a plan of recipes to read before anything changes, and applies it only when satisfied.",
+    "name": "Say what you want, read the plan, apply it",
+    "intent": "A person states an intent, gets a plan of recipe calls printed to read before anything changes, and applies it only when satisfied.",
     "steps": [
       {
         "nodeId": "@baka/cli::apps/cli/src/commands/plan.ts::runPlanCommand",
         "name": "State the intent",
-        "intent": "The command turns an intent into a saved plan of recipe calls.",
+        "intent": "A configured model turns the intent into a plan of recipe calls, printed for the person; --save keeps it.",
         "expect": {
           "file": "apps/cli/src/commands/plan.ts",
           "export": "runPlanCommand"
         }
       },
       {
-        "nodeId": "@baka/mcp::apps/mcp/src/tools/workflow.ts::runPlan",
-        "name": "An agent asks over MCP",
-        "intent": "The same plan is made through the MCP server for an agent.",
-        "expect": {
-          "file": "apps/mcp/src/tools/workflow.ts",
-          "export": "runPlan"
-        }
-      },
-      {
         "nodeId": "@baka/cli::apps/cli/src/commands/plan.ts::runApplyCommand",
         "name": "Apply the plan",
-        "intent": "Each recipe of the saved plan runs against the project.",
+        "intent": "Each recipe of the saved plan runs against the project, then the validators.",
         "expect": {
           "file": "apps/cli/src/commands/plan.ts",
           "export": "runApplyCommand"
@@ -108,13 +108,13 @@
       }
     ],
     "createdAt": "2026-12-08T13:02:50.675Z",
-    "updatedAt": "2026-12-08T13:02:50.675Z",
+    "updatedAt": "2026-12-08T13:14:37.899Z",
     "key": "baka:plan-then-apply"
   },
   {
     "id": "flow:6b549ec82341",
     "name": "Run a recipe and get the same files every time",
-    "intent": "A person or a script runs a named recipe with its parameters and the files come from templates, so the same call writes the same bytes.",
+    "intent": "A person or a script runs a named recipe with its parameters and the files come from templates, so the same call writes the same bytes. A slot a model fills is kept, so the next run repeats it.",
     "steps": [
       {
         "nodeId": "@baka/cli::apps/cli/src/commands/run.ts::runRunCommand",
@@ -126,9 +126,18 @@
         }
       },
       {
+        "nodeId": "@baka/engine::packages/engine/src/app.ts::engineRequest",
+        "name": "Ask the engine",
+        "intent": "The command sends the run to the engine, which does the work.",
+        "expect": {
+          "file": "packages/engine/src/app.ts",
+          "export": "engineRequest"
+        }
+      },
+      {
         "nodeId": "@baka/recipes::packages/recipes/src/run-recipe.ts::runRecipe",
         "name": "Run the recipe",
-        "intent": "The recipe's steps run in order against the project folder.",
+        "intent": "The recipe's templates are planned and written, then its own execute step (when it has one) and its validators run.",
         "expect": {
           "file": "packages/recipes/src/run-recipe.ts",
           "export": "runRecipe"
@@ -137,7 +146,7 @@
       {
         "nodeId": "@baka/recipes::packages/recipes/src/materialize.ts::planTemplates",
         "name": "Plan the files",
-        "intent": "Every template is rendered to its content before anything is written, so a failure writes nothing.",
+        "intent": "Every template is rendered to its content before any file is written, so a template that fails writes none.",
         "expect": {
           "file": "packages/recipes/src/materialize.ts",
           "export": "planTemplates"
@@ -146,7 +155,7 @@
       {
         "nodeId": "@baka/recipes::packages/recipes/src/slots.ts::renderTemplate",
         "name": "Render a template",
-        "intent": "A template becomes its bytes from the parameters; there is no randomness in it.",
+        "intent": "A template becomes its bytes from the parameters, with no clock and no randomness.",
         "expect": {
           "file": "packages/recipes/src/slots.ts",
           "export": "renderTemplate"
@@ -155,7 +164,7 @@
       {
         "nodeId": "@baka/recipes::packages/recipes/src/materialize.ts::applyPlan",
         "name": "Write the plan",
-        "intent": "The planned files are written and the way back is kept, so the run can be undone.",
+        "intent": "The planned files are written, and what is needed to put them back is returned in case a later write fails.",
         "expect": {
           "file": "packages/recipes/src/materialize.ts",
           "export": "applyPlan"
@@ -163,7 +172,35 @@
       }
     ],
     "createdAt": "2026-12-08T13:02:51.402Z",
-    "updatedAt": "2026-12-08T13:02:51.402Z",
+    "updatedAt": "2026-12-08T13:14:38.635Z",
     "key": "baka:run-a-recipe"
+  },
+  {
+    "id": "flow:e60f77edc723",
+    "name": "An agent plans and applies recipes over MCP",
+    "intent": "An agent states an intent through the MCP server, gets a plan back, and applies it, with the same plans a person makes at the command line.",
+    "steps": [
+      {
+        "nodeId": "@baka/mcp::apps/mcp/src/tools/workflow.ts::runPlan",
+        "name": "The agent states the intent",
+        "intent": "The tool makes the plan; saving it is optional.",
+        "expect": {
+          "file": "apps/mcp/src/tools/workflow.ts",
+          "export": "runPlan"
+        }
+      },
+      {
+        "nodeId": "@baka/mcp::apps/mcp/src/tools/workflow.ts::runApply",
+        "name": "The agent applies it",
+        "intent": "The tool applies a saved plan to the project.",
+        "expect": {
+          "file": "apps/mcp/src/tools/workflow.ts",
+          "export": "runApply"
+        }
+      }
+    ],
+    "createdAt": "2026-12-08T13:14:35.723Z",
+    "updatedAt": "2026-12-08T13:14:35.723Z",
+    "key": "baka:plan-and-apply-from-an-agent"
   }
 ]
