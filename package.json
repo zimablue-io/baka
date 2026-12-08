@@ -8,6 +8,8 @@
 		"lint": "biome check .",
 		"test": "turbo run test",
 		"check-types": "turbo run check-types",
+		"check:docs": "node scripts/docs-drift.mjs",
+		"prepare": "node scripts/install-hooks.mjs",
 		"verify:core": "node scripts/verify-core-pack.mjs",
 		"verify:cli": "node scripts/verify-cli-pack.mjs",
 		"pack": "node scripts/pack-all.mjs",

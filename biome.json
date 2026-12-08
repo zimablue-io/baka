@@ -33,6 +33,7 @@
 			"!packages/core/schemas",
 			"!pnpm-lock.yaml",
 			"!.nagare/flows.json",
+			"!scripts/docs-drift.mjs",
 			"!**/routeTree.gen.ts"
 		]
 	},
