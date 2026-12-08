@@ -8,7 +8,9 @@
     ".": {
       // Root scripts run from package.json.
       "entry": ["scripts/*.{js,mjs,cjs,ts}"],
-      "project": ["scripts/**/*.{js,mjs,cjs,ts}"]
+      "project": ["scripts/**/*.{js,mjs,cjs,ts}"],
+      // The bench's catalog is a pack: Baka loads its manifest at run time.
+      "ignore": ["scripts/bench/catalog/**"]
     },
 
     "apps/cli": {

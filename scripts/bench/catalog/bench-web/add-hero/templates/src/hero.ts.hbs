@@ -1,0 +1,19 @@
+const root = document.querySelector("#app")
+if (!root) {
+	throw new Error("missing #app")
+}
+
+const brand = document.createElement("p")
+brand.textContent = "{{name}}"
+
+const headline = document.createElement("h1")
+headline.textContent = `{{#slot "headline" kind="prose" max=80}}
+One sentence that names what this app is for.
+{{/slot}}`
+
+const blurb = document.createElement("p")
+blurb.textContent = `{{#slot "blurb" kind="prose" max=280}}
+Two sentences about who uses it and what they can do here.
+{{/slot}}`
+
+root.replaceChildren(brand, headline, blurb)
