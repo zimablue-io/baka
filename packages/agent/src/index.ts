@@ -5,6 +5,7 @@ import {
 	BAKA_EXIT_CODE,
 	BAKA_PROJECT_PATHS,
 	bakaHomeDir,
+	normalizeParams as checkRecipeParams,
 	type LLMMessage,
 	type LLMProvider,
 	type LLMRequest,
@@ -13,7 +14,6 @@ import {
 	type PackManifest,
 	type ResolvedLLMConfig,
 	type ResolvedPlan,
-	normalizeParams as checkRecipeParams,
 	type StepResponse,
 	type WorkflowStep,
 } from "@baka/protocol"
