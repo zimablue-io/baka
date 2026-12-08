@@ -1,0 +1,4 @@
+#!/bin/sh
+# The purpose and feature documents (docs/purpose.md, docs/features/) must still match the repository.
+root="$(git rev-parse --show-toplevel)"
+exec node "$root/scripts/docs-drift.mjs" "$root"

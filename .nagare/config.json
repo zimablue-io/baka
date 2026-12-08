@@ -1,0 +1,25 @@
+{
+	"root": ".",
+	"include": ["**/*.{ts,tsx,js,jsx,py,rs}"],
+	"aliases": {},
+	"rules": {
+		"cycles": true,
+		"unusedDependencies": true,
+		"undeclaredDependencies": true,
+		"duplicates": true,
+		"boundaries": []
+	},
+	"checks": [
+		{
+			"id": "biome",
+			"command": [
+				"pnpm",
+				"exec",
+				"biome",
+				"check",
+				"--reporter=rdjson",
+				"{{file}}"
+			]
+		}
+	]
+}
