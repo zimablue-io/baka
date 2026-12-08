@@ -9,8 +9,8 @@ import { featurePlanningWorkflow } from "./plan-intent"
 // ---------------------------------------------------------------------------
 // featurePlanningWorkflow tests against REAL on-disk fixture packs (no
 // discovery mocks): the workflow must see exactly what the engine's single
-// discovery implementation sees, and must refuse plans that reference an
-// recipe id exported by two different packs (architecture decision 12).
+// discovery implementation sees. A step names its pack, so two packs may export
+// the same recipe id.
 // ---------------------------------------------------------------------------
 
 const cleanup: string[] = []
@@ -136,32 +136,17 @@ export const Manifest: PackManifest = {
 		expect(result.executionPlan.steps).toEqual([])
 	})
 
-	it("refuses a plan that references a recipe id exported by two different packs", async () => {
+	it("plans a recipe id that two packs export, because the step names its pack", async () => {
 		const root = makeTempDir("baka-plan-collide-")
-		writeFixturePack(root, "mod-a", ["collide"])
-		writeFixturePack(root, "mod-b", ["collide"])
+		writeFixturePack(root, "mod-a", ["scaffold"])
+		writeFixturePack(root, "mod-b", ["scaffold"])
 		const provider = fakeProviderReturning({
-			resolvedSteps: [{ id: "step-1", pack: "mod-a", recipe: "collide", params: {} }],
+			resolvedSteps: [{ id: "step-1", pack: "mod-b", recipe: "scaffold", params: {} }],
 		})
 
-		const result = await featurePlanningWorkflow("run the colliding recipe", root, provider)
-
-		expect(result.status).toBe(ENGINE_STATUS.FAILED)
-		const refusal = result.logs.find((l) => /collide/.test(l) && /mod-a/.test(l) && /mod-b/.test(l))
-		expect(refusal, "expected a refusal log naming both mod-a and mod-b").toBeDefined()
-	})
-
-	it("does not refuse a plan that avoids the ambiguous recipe id", async () => {
-		const root = makeTempDir("baka-plan-no-collide-")
-		writeFixturePack(root, "mod-a", ["collide", "unique-a"])
-		writeFixturePack(root, "mod-b", ["collide"])
-		const provider = fakeProviderReturning({
-			resolvedSteps: [{ id: "step-1", pack: "mod-a", recipe: "unique-a", params: {} }],
-		})
-
-		const result = await featurePlanningWorkflow("run the unique recipe", root, provider)
+		const result = await featurePlanningWorkflow("scaffold from b", root, provider)
 
 		expect(result.status).toBe(ENGINE_STATUS.SUCCESS)
-		expect(result.executionPlan.steps).toHaveLength(1)
+		expect(result.executionPlan.steps[0]?.pack).toBe("mod-b")
 	})
 })

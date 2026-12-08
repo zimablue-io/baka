@@ -21,6 +21,7 @@ import { dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { lineF1, maskSlots, requirementsMet, samePaths, samePlan, slotMarker, snapshotTree, treeHash } from "./lib.mjs"
 import { endpointResponder, startShim } from "./shim.mjs"
+import * as ownTasks from "./tasks.mjs"
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..")
 const cli = join(repo, "scripts", "baka.mjs")
@@ -28,8 +29,10 @@ const cli = join(repo, "scripts", "baka.mjs")
 // `--tasks-file path.mjs` swaps in another set of tasks and another catalog: a module with the same exports as
 // tasks.mjs (CATALOG_DIRS, FREE_CONTEXT, SLOTS, TASKS; a catalog dir may be absolute). The real catalog of a project
 // is benched this way without being copied into this repository.
-const tasksFile = option("tasks-file", join(repo, "scripts", "bench", "tasks.mjs"))
-const { CATALOG_DIRS, FREE_CONTEXT, SLOTS, TASKS } = await import(pathToFileURL(resolve(tasksFile)).href)
+const tasksFile = option("tasks-file", "")
+const { CATALOG_DIRS, FREE_CONTEXT, SLOTS, TASKS } = tasksFile
+	? await import(pathToFileURL(resolve(tasksFile)).href)
+	: ownTasks
 
 const MODELS = { haiku: "claude-haiku-5-5", sonnet: "claude-sonnet-5-5", opus: "claude-opus-5-5" }
 

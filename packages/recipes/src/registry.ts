@@ -267,35 +267,6 @@ export class PackRegistry {
 		return { packs: this.all(), diagnostics }
 	}
 
-	/**
-	 * Recipe ids exported by more than one discovered pack, mapped to the
-	 * sorted list of owning pack names. An id owned by the SAME pack in
-	 * multiple scopes is not a collision (scope dedup has already resolved
-	 * it). Used by plan-time refusal (architecture decision 12): a plan
-	 * referencing a colliding id would be ambiguous about which pack's
-	 * recipe to run.
-	 */
-	recipeIdCollisions(): Map<string, string[]> {
-		const owners = new Map<string, Set<string>>()
-		for (const { manifest } of this.byName.values()) {
-			for (const recipe of manifest.recipes) {
-				const set = owners.get(recipe.id) ?? new Set<string>()
-				set.add(manifest.name)
-				owners.set(recipe.id, set)
-			}
-		}
-		const collisions = new Map<string, string[]>()
-		for (const [recipeId, packs] of owners) {
-			if (packs.size > 1) {
-				collisions.set(
-					recipeId,
-					Array.from(packs).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
-				)
-			}
-		}
-		return collisions
-	}
-
 	findByName(name: string): PackManifest | undefined {
 		return this.byName.get(name)?.manifest
 	}

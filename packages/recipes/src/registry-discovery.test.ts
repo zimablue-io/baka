@@ -202,31 +202,3 @@ describe("PackRegistry.discover — user scope", () => {
 		expect(found?.description).toBe("user-scope pack")
 	})
 })
-
-describe("PackRegistry.recipeIdCollisions", () => {
-	it("reports recipe ids exported by two different packs, naming both", () => {
-		const root = makeTempDir("baka-disc-collide-")
-		writeFixturePack(join(root, "packs", "mod-a"), "mod-a", { recipeIds: ["collide", "unique-a"] })
-		writeFixturePack(join(root, "packs", "mod-b"), "mod-b", { recipeIds: ["collide"] })
-
-		const registry = new PackRegistry(root)
-		const { packs } = registry.discover()
-		// Discovery itself succeeds: both packs are listed.
-		expect(packs.map((m) => m.name)).toEqual(["mod-a", "mod-b"])
-
-		const collisions = registry.recipeIdCollisions()
-		expect(collisions.get("collide")).toEqual(["mod-a", "mod-b"])
-		expect(collisions.has("unique-a")).toBe(false)
-	})
-
-	it("does not flag a recipe id when the same pack owns it across scopes", () => {
-		const root = makeTempDir("baka-disc-same-mod-")
-		const home = process.env.HOME as string
-		writeFixturePack(join(home, ".baka", "packs", "dup-mod"), "dup-mod", { recipeIds: ["act"] })
-		writeFixturePack(join(root, ".baka", "packs", "dup-mod"), "dup-mod", { recipeIds: ["act"] })
-
-		const registry = new PackRegistry(root)
-		registry.discover()
-		expect(registry.recipeIdCollisions().size).toBe(0)
-	})
-})
