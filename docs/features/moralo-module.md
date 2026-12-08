@@ -30,4 +30,4 @@ None yet.
 
 ## Open questions
 
-- Whether a cheap model fills the same slot as well as an expensive one is unmeasured, so the cost claim is a promise until measured.
+- The cost claim holds for sonnet against opus and not yet for haiku, on easy tasks (`docs/research/cheap-model-parity-2026-12-08.md`).

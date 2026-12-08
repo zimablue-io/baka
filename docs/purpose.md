@@ -4,7 +4,7 @@ Baka writes files from templates. A recipe is a named thing you run again and ag
 
 ## Why
 
-A model asked to invent code, files and structure from scratch produces a thousand slightly different ways to write the same module, and no two runs give the same tree. Baka removes the ability to invent: the structure comes from templates, the model acts only inside a slot, and a validator checks the result with exact code. Because the structure is fixed, a smaller and cheaper model can fill the same slot as an expensive one. The name is a joke made into a rule: stupidity is the feature.
+A model asked to invent code, files and structure from scratch produces a thousand slightly different ways to write the same module, and no two runs give the same tree. Baka removes the ability to invent: the structure comes from templates, the model acts only inside a slot, and a validator checks the result with exact code. Because the structure is fixed, a smaller and cheaper model can fill the same slot as an expensive one: a first measurement found sonnet equal to opus and 27% cheaper, and haiku not yet equal (`docs/research/cheap-model-parity-2026-12-08.md`). The name is a joke made into a rule: stupidity is the feature.
 
 ## The invariant
 
