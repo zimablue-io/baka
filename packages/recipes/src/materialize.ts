@@ -35,7 +35,7 @@ const SLOT_SYSTEM =
 
 /** The slot's cap in words with its unit, since a bare `max: 400` leaves a small model guessing what is counted. */
 function slotLimitLine(slot: SlotDecl): string {
-	if (slot.max === undefined) return ""
+	if (slot.max === undefined || slot.kind === "json") return ""
 	if (slot.kind === "list") return `limit: at most ${slot.max} items (a longer list is rejected)`
 	const target = Math.max(1, Math.floor(slot.max * 0.8))
 	return `limit: at most ${slot.max} characters, spaces included (a longer value is rejected); aim for about ${target}`

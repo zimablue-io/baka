@@ -58,10 +58,38 @@ describe("planning step sends a plan that does not fit the catalog back", () => 
 		expect(asked).toContain("the declared params are name")
 	})
 
-	it("names the packs when the model wrote a pack with its version", async () => {
-		const { result, seen } = await planWith([plan({ name: "salt-dock" }, "web v0.1.0"), plan({ name: "salt-dock" })])
+	it("reads a pack written with its version as the pack, without asking again", async () => {
+		const { result, seen } = await planWith([plan({ name: "salt-dock" }, "web v0.1.0")])
 		expect(result.output.resolvedSteps[0]?.pack).toBe("web")
-		expect(seen[1]?.messages.at(-1)?.content).toContain('pack "web v0.1.0" is not in the catalog; the packs are web')
+		expect(seen).toHaveLength(1)
+	})
+
+	it("names the packs when the model wrote a pack the catalog lacks", async () => {
+		const { seen } = await planWith([plan({ name: "salt-dock" }, "mobile"), plan({ name: "salt-dock" })])
+		expect(seen[1]?.messages.at(-1)?.content).toContain('pack "mobile" is not in the catalog; the packs are web')
+	})
+
+	it("keeps the first plan when a repair call fails", async () => {
+		const seen: LLMRequest[] = []
+		const first = plan({ string: "salt-dock" })
+		let call = 0
+		const provider: LLMProvider = {
+			name: "fake",
+			chat: <T>(request: LLMRequest): Promise<LLMResponse<T>> => {
+				seen.push(request)
+				if (call++ > 0) return Promise.reject(new Error("upstream down"))
+				return Promise.resolve({ content: first as T, usage: { promptTokens: 0, completionTokens: 0 }, raw: null })
+			},
+			validateConfig: () => {},
+		}
+		const step = createOrchestratePlanningStep(provider)
+		const result = await step.execute(
+			{ intent: "add a hero", availablePacks: [pack] },
+			createInitialOrchestrationState("add a hero", "/tmp/x"),
+		)
+		expect(result.success).toBe(true)
+		expect(result.output.resolvedSteps[0]?.params).toEqual({ string: "salt-dock" })
+		expect(seen).toHaveLength(2)
 	})
 
 	it("tells the model to leave out params the intent does not give, and shows the defaults it would get", async () => {

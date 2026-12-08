@@ -279,10 +279,10 @@ describe("callLLMAsValidator", () => {
 		expect(caught?.message).toContain("validator")
 	})
 
-	it("rejects LLM output that cannot satisfy the schema after the provider's repair attempt", async () => {
+	it("rejects LLM output that cannot satisfy the schema after the provider's repair attempts", async () => {
 		const home = useFakeHome("baka-sdk-validator-bad-output-")
 		// The fake always returns the same non-conforming payload, so the
-		// provider's single repair attempt also fails schema validation.
+		// provider's two repair attempts also fail schema validation.
 		const llm = await startFakeLLM("this is not json at all")
 		seedValidatorRole(home, llm.url)
 
@@ -293,6 +293,6 @@ describe("callLLMAsValidator", () => {
 			caught = err as Error
 		}
 		expect(caught, "expected callLLMAsValidator to reject non-conforming LLM output").toBeDefined()
-		expect(llm.requests.length).toBeGreaterThanOrEqual(2)
+		expect(llm.requests).toHaveLength(3)
 	})
 })

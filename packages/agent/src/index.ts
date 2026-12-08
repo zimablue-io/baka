@@ -293,7 +293,7 @@ export function createOrchestratePlanningStep(
 							"You are the baka Orchestrator. You decompose a user intent into a sequence of steps. " +
 							"You may only use packs and recipes that appear in the provided pack catalog. " +
 							"Copy values from the intent exactly as written, including punctuation. " +
-							"Give a param only when the intent states its value or the recipe requires it; leave every other param out, because its default is applied for you. Never make up a value the intent does not give, such as a description. " +
+							"Give a param only when the intent states its value or the recipe requires it; leave every other param out; where a default is listed it is applied for you. Never make up a value the intent does not give, such as a description. " +
 							"Plan exactly what the intent asks for and nothing more: add a step only for something the intent names or clearly requires, " +
 							"and never add steps for good practice the intent did not ask for. One recipe already covers its own files, so do not add a second recipe for them. " +
 							"Each step is {id, pack, recipe, params} where params is a flat object whose keys are the exact param names declared in the catalog. " +
@@ -332,7 +332,11 @@ export function createOrchestratePlanningStep(
 								"Respond with the corrected full plan as a single JSON object. Param keys are the declared param names.",
 						},
 					)
-					response = await provider.chat<ResolvedPlan>({ ...request, messages: [...messages] })
+					try {
+						response = await provider.chat<ResolvedPlan>({ ...request, messages: [...messages] })
+					} catch {
+						break // the first plan stands; a failed repair must not lose it
+					}
 					normalized = normalizePlan(response.content)
 				}
 				return {
@@ -474,7 +478,8 @@ function normalizePlan(plan: ResolvedPlan): ResolvedPlan {
 	return {
 		resolvedSteps: plan.resolvedSteps.map((step) => ({
 			id: step.id,
-			pack: step.pack,
+			// A pack is named without its version; a model that copied "web v0.1.0" from the catalog means "web".
+			pack: step.pack.replace(/ v\d\S*$/, ""),
 			recipe: step.recipe,
 			params: normalizeParams(step.params as Record<string, unknown>),
 		})),
