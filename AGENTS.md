@@ -8,6 +8,7 @@ agent needs lives in `.agents/` (rules + project memory) or `docs/`.
 | `.agents/rules/` | Coding rules. See `.agents/README.md` for the index. |
 | `.agents/memories.md` | Project-specific constraints and past decisions. |
 | `docs/` | Human-facing docs: philosophy, pack format, research. |
+| `docs/purpose.md`, `docs/features/` | What Baka is for and one document per feature. These files are the only source: edit them by hand, in the same change as the code. `pnpm check:docs` (run by the pre-push hook) fails on a named file or symbol that is gone, and on a typed `Status:` line (a feature's status is counted from its specs, never typed). |
 | `.mcp.json` | MCP server registration (`baka`), read by MCP-aware hosts. |
 
 ## Proactive Memory Capture
