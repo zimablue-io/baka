@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 A pack is a directory of recipes. Packs come from directories the caller names, the project, the user's marketplace and the bundled starter, with a fixed precedence. A run pins each pack by version and content hash and `baka.lock.json` records the pins. A pack is shared by putting it in a git repository with a `moralo.module.json` that `baka pack manifest` writes and checks, and installed with `baka install`.
 
 Evidence: `packages/recipes`, `apps/cli/src/commands/install.ts`, `apps/cli/src/commands/pack-manifest.ts`, `docs/PACKS.md`.

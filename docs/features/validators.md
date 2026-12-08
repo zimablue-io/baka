@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 After a recipe runs, validators check the resulting file tree. They are deterministic TypeScript at pack and recipe level and return structured diagnostics (severity, rule, message, file, hint). A pack may also ask a validator-role model for a semantic review, but the structural checks run first and a transient model error is only a warning.
 
 Evidence: `packages/recipes`, `packages/sdk`, `docs/PACKS.md`.

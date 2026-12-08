@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 The same engine is reachable three ways with the same documents: the `baka` command, the HTTP service `baka serve` and the embeddable library `@baka/core`. Every command takes `--json`.
 
 Evidence: `apps/cli`, `packages/engine/src/serve.ts`, `packages/core`, `README.md`.

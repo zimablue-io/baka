@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 `baka pack create` is a chat-driven flow that designs a pack with a user: phases, slash commands, an approval step, a preferences file and a consistency test that runs a recipe five times and compares the trees.
 
 Evidence: `apps/cli/src/commands/pack-design`, `workflows/pack-management/src/design`, `docs/PACKS.md`.
