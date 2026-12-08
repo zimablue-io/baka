@@ -8,6 +8,7 @@ const pack: PackManifest = {
 	description: "Web pieces.",
 	dependencies: [],
 	conflictsWith: [],
+	packValidators: [],
 	recipes: [
 		{
 			id: "add-hero",
@@ -61,6 +62,13 @@ describe("planning step sends a plan that does not fit the catalog back", () => 
 		const { result, seen } = await planWith([plan({ name: "salt-dock" }, "web v0.1.0"), plan({ name: "salt-dock" })])
 		expect(result.output.resolvedSteps[0]?.pack).toBe("web")
 		expect(seen[1]?.messages.at(-1)?.content).toContain('pack "web v0.1.0" is not in the catalog; the packs are web')
+	})
+
+	it("tells the model to leave out params the intent does not give, and shows the defaults it would get", async () => {
+		const { seen } = await planWith([plan({ name: "salt-dock" })])
+		const messages = seen[0]?.messages ?? []
+		expect(messages[0]?.content).toContain("leave every other param out")
+		expect(messages[1]?.content).toContain("- name: string (required)")
 	})
 
 	it("asks once for a plan that fits and never again", async () => {

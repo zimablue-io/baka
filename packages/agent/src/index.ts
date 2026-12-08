@@ -293,6 +293,7 @@ export function createOrchestratePlanningStep(
 							"You are the baka Orchestrator. You decompose a user intent into a sequence of steps. " +
 							"You may only use packs and recipes that appear in the provided pack catalog. " +
 							"Copy values from the intent exactly as written, including punctuation. " +
+							"Give a param only when the intent states its value or the recipe requires it; leave every other param out, because its default is applied for you. Never make up a value the intent does not give, such as a description. " +
 							"Plan exactly what the intent asks for and nothing more: add a step only for something the intent names or clearly requires, " +
 							"and never add steps for good practice the intent did not ask for. One recipe already covers its own files, so do not add a second recipe for them. " +
 							"Each step is {id, pack, recipe, params} where params is a flat object whose keys are the exact param names declared in the catalog. " +
@@ -397,7 +398,11 @@ function buildPlanningPrompt(intent: string, packs: PackManifest[]): string {
 				.map((a) => {
 					const paramList = a.params
 						.map((p) => {
-							const req = p.required ? " (required)" : ""
+							const req = p.required
+								? " (required)"
+								: p.default !== undefined
+									? ` (optional, default ${JSON.stringify(p.default)})`
+									: " (optional)"
 							const enumHint = p.enumValues ? ` one of [${p.enumValues.join(", ")}]` : ""
 							return `        - ${p.name}: ${p.type}${enumHint}${req} -- ${p.description}`
 						})
