@@ -20,7 +20,10 @@
 		"baka": "node scripts/baka.mjs",
 		"mcp": "pnpm --filter @baka/mcp dev",
 		"link:global": "pnpm --filter @baka/cli --filter @baka/mcp exec pnpm link --global",
-		"site": "pnpm build && node scripts/stage-site.mjs apps/dashboard/dist/client"
+		"site": "pnpm build && node scripts/stage-site.mjs apps/dashboard/dist/client",
+		"bench:parity": "node scripts/bench/parity.mjs",
+		"bench:report": "node scripts/bench/report.mjs",
+		"bench:selfcheck": "node scripts/bench/parity.mjs --oracle good && node scripts/bench/parity.mjs --oracle prose && node scripts/bench/parity.mjs --oracle bad"
 	},
 	"license": "Apache-2.0",
 	"devDependencies": {

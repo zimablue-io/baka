@@ -1,0 +1,4734 @@
+{
+  "date": "2026-12-08T13:07:02.893Z",
+  "trials": 3,
+  "runs": [
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "readme",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.00055678,
+      "inputTokens": 2993,
+      "outputTokens": 144,
+      "modelMs": 4505,
+      "wallMs": 6844
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "license",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.00057798,
+      "inputTokens": 2994,
+      "outputTokens": 186,
+      "modelMs": 4939,
+      "wallMs": 7217
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "license",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.00056318,
+      "inputTokens": 2995,
+      "outputTokens": 156,
+      "modelMs": 4872,
+      "wallMs": 7422
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "readme",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.00058598,
+      "inputTokens": 2999,
+      "outputTokens": 200,
+      "modelMs": 4891,
+      "wallMs": 7578
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "license",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0005746799999999999,
+      "inputTokens": 3000,
+      "outputTokens": 177,
+      "modelMs": 5074,
+      "wallMs": 7635
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "readme",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.00056268,
+      "inputTokens": 3000,
+      "outputTokens": 153,
+      "modelMs": 4940,
+      "wallMs": 7701
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "ignore-and-editorconfig",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.0005626800000000001,
+      "inputTokens": 2990,
+      "outputTokens": 157,
+      "modelMs": 3157,
+      "wallMs": 5097
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "node-ci",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.00060358,
+      "inputTokens": 2997,
+      "outputTokens": 236,
+      "modelMs": 3111,
+      "wallMs": 5212
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "ignore-and-editorconfig",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.0005601800000000001,
+      "inputTokens": 2990,
+      "outputTokens": 152,
+      "modelMs": 2930,
+      "wallMs": 5386
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "ignore-and-editorconfig",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.00058008,
+      "inputTokens": 2987,
+      "outputTokens": 193,
+      "modelMs": 3010,
+      "wallMs": 5807
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "node-ci",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.0005815799999999999,
+      "inputTokens": 2997,
+      "outputTokens": 192,
+      "modelMs": 2864,
+      "wallMs": 5594
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "node-ci",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.00059298,
+      "inputTokens": 2994,
+      "outputTokens": 216,
+      "modelMs": 2978,
+      "wallMs": 5676
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "security-policy",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.0005492800000000001,
+      "inputTokens": 2993,
+      "outputTokens": 129,
+      "modelMs": 2823,
+      "wallMs": 4892
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "security-policy",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.00051488,
+      "inputTokens": 2991,
+      "outputTokens": 61,
+      "modelMs": 2263,
+      "wallMs": 4225
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "security-policy",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.0005607800000000001,
+      "inputTokens": 2993,
+      "outputTokens": 152,
+      "modelMs": 2703,
+      "wallMs": 4699
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "ts-lib",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 5,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9a8bcc057b69f07eec9ed23bee74f0616ad13ac08c05ad9e08eca7fa76fe2f8c",
+      "calls": 1,
+      "costUsd": 0.00064498,
+      "inputTokens": 3004,
+      "outputTokens": 316,
+      "modelMs": 3463,
+      "wallMs": 5676
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "ts-lib",
+      "trial": 1,
+      "planOk": true,
+      "planExact": false,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 7,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.794701986754967,
+      "requirementsMet": true,
+      "treeHash": "861278a5ef3aa9bd0d6c9afc1109e8537a794dc5c436ffa7233220f2b3b04399",
+      "calls": 1,
+      "costUsd": 0.00070348,
+      "inputTokens": 3009,
+      "outputTokens": 431,
+      "modelMs": 3950,
+      "wallMs": 6294
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "ts-lib",
+      "trial": 3,
+      "planOk": true,
+      "planExact": false,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 7,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.794701986754967,
+      "requirementsMet": true,
+      "treeHash": "861278a5ef3aa9bd0d6c9afc1109e8537a794dc5c436ffa7233220f2b3b04399",
+      "calls": 1,
+      "costUsd": 0.0006920800000000001,
+      "inputTokens": 3002,
+      "outputTokens": 411,
+      "modelMs": 3679,
+      "wallMs": 5976
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "about-page",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": false,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 537
+        }
+      ],
+      "note": "{\n  \"status\": \"FAILED\",\n  \"completedSteps\": [],\n  \"failed\": {\n    \"id\": \"add-about-page\",\n    \"error\": \"slot \\\"body\\\": the provider failed: openai-compatible: response did not match schema after one repair attempt: [\\n  {\\n    \\\"origin\\\": \\\"string\\\",\\n    \\\"code\\\": \\\"too_big\\\",\\n    \\\"maximum\\\": 400",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 3,
+      "costUsd": 0.0010599,
+      "inputTokens": 6870,
+      "outputTokens": 494,
+      "modelMs": 9879,
+      "wallMs": 11505
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "about-page",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": false,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 558
+        }
+      ],
+      "note": "{\n  \"status\": \"FAILED\",\n  \"completedSteps\": [],\n  \"failed\": {\n    \"id\": \"step-1\",\n    \"error\": \"slot \\\"body\\\": the provider failed: openai-compatible: response did not match schema after one repair attempt: [\\n  {\\n    \\\"origin\\\": \\\"string\\\",\\n    \\\"code\\\": \\\"too_big\\\",\\n    \\\"maximum\\\": 400,\\n    \\",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 3,
+      "costUsd": 0.0010889000000000003,
+      "inputTokens": 6905,
+      "outputTokens": 538,
+      "modelMs": 10916,
+      "wallMs": 12519
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "about-page",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": false,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 564
+        }
+      ],
+      "note": "{\n  \"status\": \"FAILED\",\n  \"completedSteps\": [],\n  \"failed\": {\n    \"id\": \"add-about-page\",\n    \"error\": \"slot \\\"body\\\": the provider failed: openai-compatible: response did not match schema after one repair attempt: [\\n  {\\n    \\\"origin\\\": \\\"string\\\",\\n    \\\"code\\\": \\\"too_big\\\",\\n    \\\"maximum\\\": 400",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 3,
+      "costUsd": 0.0010795000000000002,
+      "inputTokens": 6868,
+      "outputTokens": 534,
+      "modelMs": 11116,
+      "wallMs": 12774
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "license",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.012565999999999999,
+      "inputTokens": 2975,
+      "outputTokens": 67,
+      "modelMs": 2393,
+      "wallMs": 4013
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "license",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0044149,
+      "inputTokens": 2974,
+      "outputTokens": 67,
+      "modelMs": 2477,
+      "wallMs": 3997
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "license",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0044189,
+      "inputTokens": 2975,
+      "outputTokens": 67,
+      "modelMs": 2599,
+      "wallMs": 4226
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "readme",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.0102398,
+      "inputTokens": 2979,
+      "outputTokens": 66,
+      "modelMs": 4804,
+      "wallMs": 6488
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "readme",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.0102438,
+      "inputTokens": 2980,
+      "outputTokens": 66,
+      "modelMs": 3416,
+      "wallMs": 5367
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "readme",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.0102518,
+      "inputTokens": 2982,
+      "outputTokens": 66,
+      "modelMs": 3797,
+      "wallMs": 5780
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "ignore-and-editorconfig",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.010375800000000001,
+      "inputTokens": 2973,
+      "outputTokens": 82,
+      "modelMs": 3193,
+      "wallMs": 5063
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "ignore-and-editorconfig",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.010351800000000001,
+      "inputTokens": 2967,
+      "outputTokens": 82,
+      "modelMs": 3154,
+      "wallMs": 5164
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "ignore-and-editorconfig",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.0045644,
+      "inputTokens": 2969,
+      "outputTokens": 82,
+      "modelMs": 3015,
+      "wallMs": 5221
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "node-ci",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.0102178,
+      "inputTokens": 2976,
+      "outputTokens": 65,
+      "modelMs": 2922,
+      "wallMs": 5461
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "node-ci",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.0102298,
+      "inputTokens": 2979,
+      "outputTokens": 65,
+      "modelMs": 3132,
+      "wallMs": 5444
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "node-ci",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.0102258,
+      "inputTokens": 2978,
+      "outputTokens": 65,
+      "modelMs": 2777,
+      "wallMs": 5210
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "security-policy",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.0101518,
+      "inputTokens": 2972,
+      "outputTokens": 60,
+      "modelMs": 2507,
+      "wallMs": 4907
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "security-policy",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.0101358,
+      "inputTokens": 2968,
+      "outputTokens": 60,
+      "modelMs": 3965,
+      "wallMs": 6506
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "security-policy",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.0043446000000000005,
+      "inputTokens": 2971,
+      "outputTokens": 60,
+      "modelMs": 2807,
+      "wallMs": 4696
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "ts-lib",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 5,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9a8bcc057b69f07eec9ed23bee74f0616ad13ac08c05ad9e08eca7fa76fe2f8c",
+      "calls": 1,
+      "costUsd": 0.010267799999999999,
+      "inputTokens": 2981,
+      "outputTokens": 68,
+      "modelMs": 4090,
+      "wallMs": 6002
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "ts-lib",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 5,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9a8bcc057b69f07eec9ed23bee74f0616ad13ac08c05ad9e08eca7fa76fe2f8c",
+      "calls": 1,
+      "costUsd": 0.010267799999999999,
+      "inputTokens": 2981,
+      "outputTokens": 68,
+      "modelMs": 4603,
+      "wallMs": 6729
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "ts-lib",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 5,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9a8bcc057b69f07eec9ed23bee74f0616ad13ac08c05ad9e08eca7fa76fe2f8c",
+      "calls": 1,
+      "costUsd": 0.010279799999999999,
+      "inputTokens": 2984,
+      "outputTokens": 68,
+      "modelMs": 4383,
+      "wallMs": 6777
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "about-page",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 359
+        }
+      ],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cbffddd9ef790f7d106bc2ee0d07220829a3ee7349fd705ccc8d097132b56fa1",
+      "calls": 3,
+      "costUsd": 0.0283558,
+      "inputTokens": 6795,
+      "outputTokens": 352,
+      "modelMs": 10588,
+      "wallMs": 12306
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "license",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0204876,
+      "inputTokens": 2970,
+      "outputTokens": 70,
+      "modelMs": 2352,
+      "wallMs": 3553
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "about-page",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 355
+        }
+      ],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cbffddd9ef790f7d106bc2ee0d07220829a3ee7349fd705ccc8d097132b56fa1",
+      "calls": 3,
+      "costUsd": 0.0246744,
+      "inputTokens": 6774,
+      "outputTokens": 330,
+      "modelMs": 15112,
+      "wallMs": 16915
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "license",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0088654,
+      "inputTokens": 2969,
+      "outputTokens": 70,
+      "modelMs": 2299,
+      "wallMs": 3564
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "about-page",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 359
+        }
+      ],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cbffddd9ef790f7d106bc2ee0d07220829a3ee7349fd705ccc8d097132b56fa1",
+      "calls": 3,
+      "costUsd": 0.019091200000000003,
+      "inputTokens": 6794,
+      "outputTokens": 344,
+      "modelMs": 15810,
+      "wallMs": 17236
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "license",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-mit-license",
+          "params": {
+            "holder": "Acme Ltd",
+            "year": "2026"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0088574,
+      "inputTokens": 2968,
+      "outputTokens": 70,
+      "modelMs": 2314,
+      "wallMs": 3705
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "readme",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.0204356,
+      "inputTokens": 2976,
+      "outputTokens": 65,
+      "modelMs": 2175,
+      "wallMs": 3593
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "readme",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.0203956,
+      "inputTokens": 2971,
+      "outputTokens": 65,
+      "modelMs": 2691,
+      "wallMs": 3994
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "readme",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-readme",
+          "params": {
+            "name": "orbit",
+            "description": "A small job queue for Node."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d0c328f0fbcd5f13fdfbfddc38d2f93c96886bffad6f671ba7df019c0b1ebe26",
+      "calls": 1,
+      "costUsd": 0.008749999999999999,
+      "inputTokens": 2970,
+      "outputTokens": 65,
+      "modelMs": 2445,
+      "wallMs": 3915
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "ignore-and-editorconfig",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.020771599999999998,
+      "inputTokens": 2968,
+      "outputTokens": 85,
+      "modelMs": 2511,
+      "wallMs": 4142
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "ignore-and-editorconfig",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.0091964,
+      "inputTokens": 2968,
+      "outputTokens": 85,
+      "modelMs": 2801,
+      "wallMs": 4487
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "ignore-and-editorconfig",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-gitignore",
+          "params": {}
+        },
+        {
+          "pack": "starter",
+          "recipe": "add-editorconfig",
+          "params": {}
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cd433b26524dd1aa9595c72f3c920fade32debf2d152808030ae2807ac0b5689",
+      "calls": 1,
+      "costUsd": 0.0091724,
+      "inputTokens": 2965,
+      "outputTokens": 85,
+      "modelMs": 2468,
+      "wallMs": 4196
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "node-ci",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.0204236,
+      "inputTokens": 2972,
+      "outputTokens": 66,
+      "modelMs": 2562,
+      "wallMs": 4136
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "node-ci",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.0203996,
+      "inputTokens": 2969,
+      "outputTokens": 66,
+      "modelMs": 2316,
+      "wallMs": 4137
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "node-ci",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-node-ci",
+          "params": {
+            "nodeVersion": "22",
+            "pnpm": true
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "3d246d19b9d39892463841651e8168b00cd99e6f6f8290f51806d5b57d0ef32b",
+      "calls": 1,
+      "costUsd": 0.0087458,
+      "inputTokens": 2971,
+      "outputTokens": 64,
+      "modelMs": 2056,
+      "wallMs": 3897
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "security-policy",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.0202996,
+      "inputTokens": 2969,
+      "outputTokens": 61,
+      "modelMs": 2620,
+      "wallMs": 4163
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "security-policy",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.020259600000000003,
+      "inputTokens": 2964,
+      "outputTokens": 61,
+      "modelMs": 2278,
+      "wallMs": 4065
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "security-policy",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "add-security-policy",
+          "params": {
+            "contact": "security@acme.test"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9befa85b6dde290b3167979aab48cc9ff597c284c5ae20ad90f49e8bc37dec00",
+      "calls": 1,
+      "costUsd": 0.0086848,
+      "inputTokens": 2966,
+      "outputTokens": 61,
+      "modelMs": 2414,
+      "wallMs": 4271
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "ts-lib",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 5,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9a8bcc057b69f07eec9ed23bee74f0616ad13ac08c05ad9e08eca7fa76fe2f8c",
+      "calls": 1,
+      "costUsd": 0.0205196,
+      "inputTokens": 2974,
+      "outputTokens": 70,
+      "modelMs": 2412,
+      "wallMs": 4222
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "ts-lib",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 5,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9a8bcc057b69f07eec9ed23bee74f0616ad13ac08c05ad9e08eca7fa76fe2f8c",
+      "calls": 1,
+      "costUsd": 0.0088428,
+      "inputTokens": 2978,
+      "outputTokens": 68,
+      "modelMs": 2365,
+      "wallMs": 3913
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "ts-lib",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "starter",
+          "recipe": "ts-lib",
+          "params": {
+            "name": "tiny-parse",
+            "description": "A tiny parser."
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 5,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "9a8bcc057b69f07eec9ed23bee74f0616ad13ac08c05ad9e08eca7fa76fe2f8c",
+      "calls": 1,
+      "costUsd": 0.008814800000000001,
+      "inputTokens": 2972,
+      "outputTokens": 69,
+      "modelMs": 2329,
+      "wallMs": 3822
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "about-page",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 346
+        }
+      ],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cbffddd9ef790f7d106bc2ee0d07220829a3ee7349fd705ccc8d097132b56fa1",
+      "calls": 2,
+      "costUsd": 0.019213599999999997,
+      "inputTokens": 4708,
+      "outputTokens": 228,
+      "modelMs": 6182,
+      "wallMs": 7700
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "about-page",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 299
+        }
+      ],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cbffddd9ef790f7d106bc2ee0d07220829a3ee7349fd705ccc8d097132b56fa1",
+      "calls": 2,
+      "costUsd": 0.018809600000000003,
+      "inputTokens": 4710,
+      "outputTokens": 207,
+      "modelMs": 5866,
+      "wallMs": 7455
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "about-page",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "body",
+          "chars": 380
+        }
+      ],
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "cbffddd9ef790f7d106bc2ee0d07220829a3ee7349fd705ccc8d097132b56fa1",
+      "calls": 2,
+      "costUsd": 0.0199376,
+      "inputTokens": 4716,
+      "outputTokens": 261,
+      "modelMs": 6751,
+      "wallMs": 8348
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "license",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0006531,
+      "inputTokens": 1849,
+      "outputTokens": 567,
+      "modelMs": 3720,
+      "wallMs": 3728
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "license",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0007175,
+      "inputTokens": 1846,
+      "outputTokens": 697,
+      "modelMs": 4429,
+      "wallMs": 4443
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "license",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0009804,
+      "inputTokens": 1848,
+      "outputTokens": 1222,
+      "modelMs": 6704,
+      "wallMs": 6707
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "readme",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.07999999999999999,
+      "requirementsMet": true,
+      "treeHash": "d6733f92fadba423dde198066fe3d2023371e4765c85ae69d83e828efa321cbc",
+      "calls": 1,
+      "costUsd": 0.0011948,
+      "inputTokens": 1850,
+      "outputTokens": 1650,
+      "modelMs": 8682,
+      "wallMs": 8688
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "readme",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.0909090909090909,
+      "requirementsMet": true,
+      "treeHash": "80db08aea6272030a96e8fe3a241d3f031347b063bf93addc641a271a9d27fba",
+      "calls": 1,
+      "costUsd": 0.0009372300000000002,
+      "inputTokens": 1848,
+      "outputTokens": 1494,
+      "modelMs": 9623,
+      "wallMs": 9629
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "ignore-and-editorconfig",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6904761904761905,
+      "requirementsMet": true,
+      "treeHash": "3ea7667be65e0284ede38d924dd8b53c7e06f026ecd57eb7e00ca2bd090bdb6a",
+      "calls": 1,
+      "costUsd": 0.0006352,
+      "inputTokens": 1842,
+      "outputTokens": 534,
+      "modelMs": 5307,
+      "wallMs": 5312
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "readme",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.09756097560975609,
+      "requirementsMet": true,
+      "treeHash": "405c1b19c863717b80e042c51e0da9937b5ad999236c7c9185c9a36a93609de9",
+      "calls": 1,
+      "costUsd": 0.00107383,
+      "inputTokens": 1846,
+      "outputTokens": 1768,
+      "modelMs": 10813,
+      "wallMs": 10817
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "ignore-and-editorconfig",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6373626373626374,
+      "requirementsMet": true,
+      "treeHash": "870b1525199ae3dbf868314dee7839efaa3d01469fd9ced9f0e6f9371039b18a",
+      "calls": 1,
+      "costUsd": 0.0007897000000000001,
+      "inputTokens": 1842,
+      "outputTokens": 843,
+      "modelMs": 6882,
+      "wallMs": 6884
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "node-ci",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.43137254901960786,
+      "requirementsMet": true,
+      "treeHash": "f76ba34f75b150504a1bf60cd34a95ffca3a98224d1e3708ba8f82def68896af",
+      "calls": 1,
+      "costUsd": 0.0007461,
+      "inputTokens": 1849,
+      "outputTokens": 753,
+      "modelMs": 6118,
+      "wallMs": 6123
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "ignore-and-editorconfig",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.5,
+      "requirementsMet": true,
+      "treeHash": "b7c263c2fe00f0f632f07e712c455c518f538b408eadb0fc091ad9b9e4d98f51",
+      "calls": 1,
+      "costUsd": 0.0008719000000000001,
+      "inputTokens": 1843,
+      "outputTokens": 1007,
+      "modelMs": 7615,
+      "wallMs": 7617
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "node-ci",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.40740740740740744,
+      "requirementsMet": true,
+      "treeHash": "aeb630e6172daa83680fd9513de03f4dbe46a8c577292afaf9fca7687256aa2e",
+      "calls": 1,
+      "costUsd": 0.0010847,
+      "inputTokens": 1847,
+      "outputTokens": 1431,
+      "modelMs": 8338,
+      "wallMs": 8342
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "node-ci",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.34375,
+      "requirementsMet": true,
+      "treeHash": "5c90797bb2797a42a180daf1fd8ad90ebf7c880e41e9ef04a35fd65defd99fe6",
+      "calls": 1,
+      "costUsd": 0.00067372,
+      "inputTokens": 1847,
+      "outputTokens": 967,
+      "modelMs": 6647,
+      "wallMs": 6650
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "security-policy",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": true,
+      "treeHash": "37390025680a798082da8b55c36add3a28e041c1b0295ba4c3a2d58558981638",
+      "calls": 1,
+      "costUsd": 0.0009714999999999999,
+      "inputTokens": 1846,
+      "outputTokens": 1205,
+      "modelMs": 6689,
+      "wallMs": 6692
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "security-policy",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": true,
+      "treeHash": "a864f50de628187192ba1d781af35d4cfcb781efdd13b48ebf00bdc15edefe43",
+      "calls": 1,
+      "costUsd": 0.00067347,
+      "inputTokens": 1841,
+      "outputTokens": 967,
+      "modelMs": 6661,
+      "wallMs": 6663
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "security-policy",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": true,
+      "treeHash": "d7d8c6ee13f14f7c0d9be65221dd0a88013c2e7a9de1071413b9e2f9f8de72fe",
+      "calls": 1,
+      "costUsd": 0.0007065699999999999,
+      "inputTokens": 1844,
+      "outputTokens": 1032,
+      "modelMs": 7171,
+      "wallMs": 7175
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "about-page",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": null,
+      "lineF1": 0.3870967741935484,
+      "requirementsMet": true,
+      "treeHash": "64f5362d1cadced46f3918b149689821eb5c2ea42abe5665b66f6c774d38d535",
+      "calls": 1,
+      "costUsd": 0.00052727,
+      "inputTokens": 1845,
+      "outputTokens": 673,
+      "modelMs": 4988,
+      "wallMs": 4991
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "about-page",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": null,
+      "lineF1": 0.38596491228070173,
+      "requirementsMet": false,
+      "treeHash": "59b6b51021e4229dfcf1c30a8f4e15ff187f8b55f1da1e998f4ebbe36efb6a26",
+      "calls": 1,
+      "costUsd": 0.0005227700000000001,
+      "inputTokens": 1840,
+      "outputTokens": 666,
+      "modelMs": 4948,
+      "wallMs": 4951
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "about-page",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": null,
+      "lineF1": 0.3384615384615385,
+      "requirementsMet": false,
+      "treeHash": "5938fd086025bae1c508cc18d635ef0bd2b3eec28165d055d120c6b1788ccc65",
+      "calls": 1,
+      "costUsd": 0.00064087,
+      "inputTokens": 1848,
+      "outputTokens": 899,
+      "modelMs": 6135,
+      "wallMs": 6138
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "ts-lib",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 12,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.21052631578947364,
+      "requirementsMet": true,
+      "treeHash": "68441ff0b9992779410f4972910cf9ef4355e89ba4ada40bb052a1bdb1a2c8e5",
+      "calls": 1,
+      "costUsd": 0.00199957,
+      "inputTokens": 1861,
+      "outputTokens": 3615,
+      "modelMs": 13093,
+      "wallMs": 13098
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "license",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.012982,
+      "inputTokens": 1829,
+      "outputTokens": 567,
+      "modelMs": 4636,
+      "wallMs": 4641
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "license",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.009312099999999999,
+      "inputTokens": 1829,
+      "outputTokens": 567,
+      "modelMs": 6191,
+      "wallMs": 6193
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "license",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.009312099999999999,
+      "inputTokens": 1829,
+      "outputTokens": 567,
+      "modelMs": 4488,
+      "wallMs": 4491
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "readme",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.0909090909090909,
+      "requirementsMet": true,
+      "treeHash": "0fc41ecf75fd2ee0b6106d107856b050bd4f9277f4e81d48d81d4405a9ad53ac",
+      "calls": 1,
+      "costUsd": 0.012247999999999998,
+      "inputTokens": 1828,
+      "outputTokens": 494,
+      "modelMs": 4888,
+      "wallMs": 4891
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "readme",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.07407407407407407,
+      "requirementsMet": true,
+      "treeHash": "efc44b2b21a4628c68e7093205a2b4bd214a459d86428f926d0c2de49953af42",
+      "calls": 1,
+      "costUsd": 0.013926000000000001,
+      "inputTokens": 1830,
+      "outputTokens": 661,
+      "modelMs": 7563,
+      "wallMs": 7566
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "ts-lib",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 12,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.13365155131264914,
+      "requirementsMet": true,
+      "treeHash": "ff5cabb976bd8d47edbd53cb215c9dcb8b25f64e67713d4aed5c6e87e4b51680",
+      "calls": 1,
+      "costUsd": 0.0058111,
+      "inputTokens": 1854,
+      "outputTokens": 10881,
+      "modelMs": 39211,
+      "wallMs": 39219
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "readme",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.0909090909090909,
+      "requirementsMet": true,
+      "treeHash": "d5a4fc31edfe380a4108627af68cce3d27e43b8ecae1a1d3b221298a4bb48afc",
+      "calls": 1,
+      "costUsd": 0.0096744,
+      "inputTokens": 1830,
+      "outputTokens": 604,
+      "modelMs": 5882,
+      "wallMs": 5885
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "ignore-and-editorconfig",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6511627906976745,
+      "requirementsMet": true,
+      "treeHash": "568d7a9b4f2a99e2c2e116469edf78e46a3c45bcbe6227be8d377bd6a70c37c7",
+      "calls": 1,
+      "costUsd": 0.012382,
+      "inputTokens": 1824,
+      "outputTokens": 509,
+      "modelMs": 6511,
+      "wallMs": 6514
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "ignore-and-editorconfig",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6746987951807228,
+      "requirementsMet": true,
+      "treeHash": "31eb99d58cb047dcfcb955b317744693df134d5f9a9640212fa47ef52dcedf34",
+      "calls": 1,
+      "costUsd": 0.0086096,
+      "inputTokens": 1826,
+      "outputTokens": 496,
+      "modelMs": 5770,
+      "wallMs": 5773
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "node-ci",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.42307692307692313,
+      "requirementsMet": true,
+      "treeHash": "f9aae63a6f53892fb56b76609756477307d73a68d45e3ea59560bd7042f02d49",
+      "calls": 1,
+      "costUsd": 0.011567999999999998,
+      "inputTokens": 1828,
+      "outputTokens": 426,
+      "modelMs": 5349,
+      "wallMs": 5352
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "ignore-and-editorconfig",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6136363636363635,
+      "requirementsMet": true,
+      "treeHash": "a69de305c1ca4e244363accd8597c97f1e78e9a99e28a24c4e43f7227badc9d8",
+      "calls": 1,
+      "costUsd": 0.009105599999999998,
+      "inputTokens": 1820,
+      "outputTokens": 548,
+      "modelMs": 6748,
+      "wallMs": 6750
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "node-ci",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.41509433962264153,
+      "requirementsMet": true,
+      "treeHash": "2ccfe06dbf2f909ad3c8950e78fe30da36255fb82373aa63208d16e4ac439435",
+      "calls": 1,
+      "costUsd": 0.011724,
+      "inputTokens": 1827,
+      "outputTokens": 442,
+      "modelMs": 6306,
+      "wallMs": 6308
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "node-ci",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6363636363636364,
+      "requirementsMet": true,
+      "treeHash": "ef2b0210b8eabf4bbc18583b2e252e075429270e370a10e70e105456a1ad3c8f",
+      "calls": 1,
+      "costUsd": 0.010468,
+      "inputTokens": 1828,
+      "outputTokens": 316,
+      "modelMs": 6517,
+      "wallMs": 6519
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "security-policy",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": true,
+      "treeHash": "8d00a9b9fee91b188ed83a7aba5f37dd3c42b2e9f2cf5200855f8c0c7ef576a4",
+      "calls": 1,
+      "costUsd": 0.011793999999999999,
+      "inputTokens": 1822,
+      "outputTokens": 451,
+      "modelMs": 5415,
+      "wallMs": 5419
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "security-policy",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": true,
+      "treeHash": "7b3562a26a6d2bf9675fb73e4b8c7e92a460b0c826bf339ffb3148d221fd77c0",
+      "calls": 1,
+      "costUsd": 0.011807999999999999,
+      "inputTokens": 1823,
+      "outputTokens": 452,
+      "modelMs": 6741,
+      "wallMs": 6743
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "security-policy",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": true,
+      "treeHash": "078a3cf3b3b44d9666f137266889dd845ba278cf6d048a2dc016404c24eaa82b",
+      "calls": 1,
+      "costUsd": 0.011952,
+      "inputTokens": 1824,
+      "outputTokens": 466,
+      "modelMs": 7095,
+      "wallMs": 7098
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "ts-lib",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 13,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.12227074235807861,
+      "requirementsMet": true,
+      "treeHash": "b0904db228ee4d88edc5aa1734887acbee43f88a4f50fcaeaa14e4b1e3c3b13b",
+      "calls": 1,
+      "costUsd": 0.00730397,
+      "inputTokens": 1853,
+      "outputTokens": 14227,
+      "modelMs": 50571,
+      "wallMs": 50575
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "about-page",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": null,
+      "lineF1": 0.36363636363636365,
+      "requirementsMet": true,
+      "treeHash": "995de2708a814f370de78d0dea4071d3dd0ce573ff8b415550222c403bd94eb2",
+      "calls": 1,
+      "costUsd": 0.011678,
+      "inputTokens": 1823,
+      "outputTokens": 439,
+      "modelMs": 4443,
+      "wallMs": 4447
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "about-page",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": null,
+      "lineF1": 0.36363636363636365,
+      "requirementsMet": true,
+      "treeHash": "995de2708a814f370de78d0dea4071d3dd0ce573ff8b415550222c403bd94eb2",
+      "calls": 1,
+      "costUsd": 0.0082618,
+      "inputTokens": 1826,
+      "outputTokens": 462,
+      "modelMs": 5172,
+      "wallMs": 5175
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "about-page",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": null,
+      "lineF1": 0.34920634920634924,
+      "requirementsMet": true,
+      "treeHash": "8b7cb1acdb5c19ea3f2a23298f170cd4e2ac1ca21a9679a169ccd6a6eebdd8aa",
+      "calls": 1,
+      "costUsd": 0.009155799999999999,
+      "inputTokens": 1822,
+      "outputTokens": 553,
+      "modelMs": 5113,
+      "wallMs": 5115
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "ts-lib",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 15,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.12980769230769232,
+      "requirementsMet": true,
+      "treeHash": "e86bc44d9129ed997c5d6e67f1e541a07b89173c74078cea21eee62a8c92c225",
+      "calls": 1,
+      "costUsd": 0.06955280000000001,
+      "inputTokens": 1831,
+      "outputTokens": 6593,
+      "modelMs": 37133,
+      "wallMs": 37138
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "license",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.025875999999999996,
+      "inputTokens": 1818,
+      "outputTokens": 567,
+      "modelMs": 5668,
+      "wallMs": 5671
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "ts-lib",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 15,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.11037527593818984,
+      "requirementsMet": true,
+      "treeHash": "9a16dd2452c36752e5866734c34a791db32f7ade2f6077ee0df41b8f1f414517",
+      "calls": 1,
+      "costUsd": 0.082248,
+      "inputTokens": 1833,
+      "outputTokens": 7492,
+      "modelMs": 40780,
+      "wallMs": 40783
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "license",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.018535799999999998,
+      "inputTokens": 1816,
+      "outputTokens": 567,
+      "modelMs": 5533,
+      "wallMs": 5535
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "license",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "bbabc0ade96e8f0b795b48dbee750dcbe5bc423f6e037a5190e172a1e6c4095f",
+      "calls": 1,
+      "costUsd": 0.0185678,
+      "inputTokens": 1820,
+      "outputTokens": 567,
+      "modelMs": 5666,
+      "wallMs": 5669
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "ignore-and-editorconfig",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.5714285714285714,
+      "requirementsMet": true,
+      "treeHash": "1dc4715bbf6ba5bff4b0956677b47c3220ba7355b5b38c6f7f2bae3569c4ab6e",
+      "calls": 1,
+      "costUsd": 0.027776000000000002,
+      "inputTokens": 1818,
+      "outputTokens": 662,
+      "modelMs": 6812,
+      "wallMs": 6815
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "readme",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.06349206349206349,
+      "requirementsMet": true,
+      "treeHash": "61a66bc4659bcdac155d39eea3b6802285466300a2966066483fccb1f6081e1b",
+      "calls": 1,
+      "costUsd": 0.0274404,
+      "inputTokens": 1822,
+      "outputTokens": 1011,
+      "modelMs": 9487,
+      "wallMs": 9489
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "ignore-and-editorconfig",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6170212765957446,
+      "requirementsMet": true,
+      "treeHash": "bf0646c2c37c9d62780b0527880d8ee3ee1bc8a11ea39eb950ee929760a9fe69",
+      "calls": 1,
+      "costUsd": 0.0195028,
+      "inputTokens": 1817,
+      "outputTokens": 613,
+      "modelMs": 6676,
+      "wallMs": 6680
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "readme",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.06349206349206349,
+      "requirementsMet": true,
+      "treeHash": "00d753a72ea938c1b5c4088d78a52ebf27afc580650336b2e004b6799b9e788f",
+      "calls": 1,
+      "costUsd": 0.026740400000000004,
+      "inputTokens": 1827,
+      "outputTokens": 974,
+      "modelMs": 9372,
+      "wallMs": 9375
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "readme",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.04166666666666667,
+      "requirementsMet": true,
+      "treeHash": "085a4301b6d29229afed3b52d97831199d7878a510b75affdd50fdd166e0771b",
+      "calls": 1,
+      "costUsd": 0.043088,
+      "inputTokens": 1822,
+      "outputTokens": 1426,
+      "modelMs": 13903,
+      "wallMs": 13906
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "ts-lib",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 15,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.10526315789473684,
+      "requirementsMet": true,
+      "treeHash": "3d81dd531f92c5004e0f31e662a2a55171fd3d2fb1a743d57819568791505b08",
+      "calls": 1,
+      "costUsd": 0.0903488,
+      "inputTokens": 1835,
+      "outputTokens": 8671,
+      "modelMs": 50193,
+      "wallMs": 50198
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "node-ci",
+      "trial": 1,
+      "parsed": false,
+      "note": "",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 1,
+      "costUsd": 0.023275999999999998,
+      "inputTokens": 1823,
+      "outputTokens": 435,
+      "modelMs": 5115,
+      "wallMs": 5117
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "ignore-and-editorconfig",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.6041666666666666,
+      "requirementsMet": true,
+      "treeHash": "71c2f44137a9aab5a40342e106a9d29511dc65b6a57f53df5008280249c726f4",
+      "calls": 1,
+      "costUsd": 0.0202108,
+      "inputTokens": 1818,
+      "outputTokens": 648,
+      "modelMs": 6834,
+      "wallMs": 6838
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "node-ci",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.3793103448275862,
+      "requirementsMet": true,
+      "treeHash": "4533e062f33e10c20efa6c6c87af16c7168cf4ee7b239829935460526928c0b4",
+      "calls": 1,
+      "costUsd": 0.017404199999999998,
+      "inputTokens": 1824,
+      "outputTokens": 508,
+      "modelMs": 5494,
+      "wallMs": 5497
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "node-ci",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.3384615384615385,
+      "requirementsMet": true,
+      "treeHash": "ce45927f222fcb918f73a86f174b55349130ee44375cb5ce78763f4674d66f3b",
+      "calls": 1,
+      "costUsd": 0.032944,
+      "inputTokens": 1824,
+      "outputTokens": 918,
+      "modelMs": 9600,
+      "wallMs": 9603
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "security-policy",
+      "trial": 2,
+      "parsed": false,
+      "note": "",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 1,
+      "costUsd": 0.0217792,
+      "inputTokens": 1816,
+      "outputTokens": 728,
+      "modelMs": 7938,
+      "wallMs": 7940
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "security-policy",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": true,
+      "treeHash": "6f96a4242c09e5b1e7f73a62e20803771efacefab07ba50c39451b39a047e846",
+      "calls": 1,
+      "costUsd": 0.031596,
+      "inputTokens": 1818,
+      "outputTokens": 853,
+      "modelMs": 9411,
+      "wallMs": 9414
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "security-policy",
+      "trial": 3,
+      "parsed": false,
+      "note": "",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 1,
+      "costUsd": 0.0225512,
+      "inputTokens": 1820,
+      "outputTokens": 765,
+      "modelMs": 8692,
+      "wallMs": 8693
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "about-page",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 3,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.2558139534883721,
+      "requirementsMet": true,
+      "treeHash": "8c438350e54be779d332846fa88fd37169340699bc74cf480a494be5bea180c2",
+      "calls": 1,
+      "costUsd": 0.0251352,
+      "inputTokens": 1818,
+      "outputTokens": 895,
+      "modelMs": 8231,
+      "wallMs": 8236
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "about-page",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 3,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.32,
+      "requirementsMet": true,
+      "treeHash": "dbc45ee9e4adfdb85957e2a34b12388c386d66f990afa72c3778e5ac980b6e3c",
+      "calls": 1,
+      "costUsd": 0.022243199999999998,
+      "inputTokens": 1819,
+      "outputTokens": 750,
+      "modelMs": 7253,
+      "wallMs": 7255
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "about-page",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 2,
+      "pathsMatch": true,
+      "exact": null,
+      "lineF1": 0.3142857142857143,
+      "requirementsMet": true,
+      "treeHash": "3de8a3c549de5b3ed2815d5a09512e943937433bf5709ed70eb19e6ffabf0f2d",
+      "calls": 1,
+      "costUsd": 0.0247072,
+      "inputTokens": 1817,
+      "outputTokens": 874,
+      "modelMs": 8758,
+      "wallMs": 8761
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "ts-lib",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 15,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.08035714285714286,
+      "requirementsMet": true,
+      "treeHash": "c02e8d7e1e8445ac81cb6de74ec6c4a95aa59dce2717ae8bb2d44784004be5e5",
+      "calls": 1,
+      "costUsd": 0.316508,
+      "inputTokens": 1827,
+      "outputTokens": 15095,
+      "modelMs": 115288,
+      "wallMs": 115291
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "ts-lib",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 15,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.08011049723756906,
+      "requirementsMet": true,
+      "treeHash": "bc4dbe21d1e6910c6723985ab20cbf16ae3bf4b04d01cd99c432dd8c25a38221",
+      "calls": 1,
+      "costUsd": 0.3212652,
+      "inputTokens": 1829,
+      "outputTokens": 15701,
+      "modelMs": 116306,
+      "wallMs": 116310
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "ts-lib",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 23,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0.053571428571428575,
+      "requirementsMet": true,
+      "treeHash": "f1c6ac8010beff7eb7221f2bf62a3887d5f5ad8898d9e6009081176e5767e0be",
+      "calls": 1,
+      "costUsd": 0.40389320000000006,
+      "inputTokens": 1825,
+      "outputTokens": 19834,
+      "modelMs": 145491,
+      "wallMs": 145495
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "theme",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.00060508,
+      "inputTokens": 3107,
+      "outputTokens": 195,
+      "modelMs": 3394,
+      "wallMs": 5154
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "theme",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.00057718,
+      "inputTokens": 3020,
+      "outputTokens": 174,
+      "modelMs": 3618,
+      "wallMs": 5348
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "theme",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.0005975800000000001,
+      "inputTokens": 3022,
+      "outputTokens": 214,
+      "modelMs": 3252,
+      "wallMs": 5378
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "theme",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.0105378,
+      "inputTokens": 3001,
+      "outputTokens": 87,
+      "modelMs": 3135,
+      "wallMs": 4625
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "theme",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.010545800000000001,
+      "inputTokens": 3003,
+      "outputTokens": 87,
+      "modelMs": 4406,
+      "wallMs": 5913
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "hero-theme-page",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": false,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 91
+        }
+      ],
+      "note": "{\n  \"status\": \"FAILED\",\n  \"completedSteps\": [],\n  \"failed\": {\n    \"id\": \"s1\",\n    \"error\": \"slot \\\"headline\\\": the provider failed: openai-compatible: response did not match schema after one repair attempt: [\\n  {\\n    \\\"origin\\\": \\\"string\\\",\\n    \\\"code\\\": \\\"too_big\\\",\\n    \\\"maximum\\\": 80,\\n    \\\"",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 3,
+      "costUsd": 0.00130061,
+      "inputTokens": 6752,
+      "outputTokens": 453,
+      "modelMs": 9344,
+      "wallMs": 11850
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "theme",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.0105338,
+      "inputTokens": 3000,
+      "outputTokens": 87,
+      "modelMs": 4657,
+      "wallMs": 6845
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "theme",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.0210556,
+      "inputTokens": 2996,
+      "outputTokens": 88,
+      "modelMs": 2397,
+      "wallMs": 3641
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "theme",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.0092386,
+      "inputTokens": 2996,
+      "outputTokens": 88,
+      "modelMs": 2763,
+      "wallMs": 4178
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "hero-theme-page",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": false,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 63
+        },
+        {
+          "id": "blurb",
+          "chars": 239
+        },
+        {
+          "id": "body",
+          "chars": 502
+        }
+      ],
+      "note": "{\n  \"status\": \"FAILED\",\n  \"completedSteps\": [\n    {\n      \"id\": \"hero\",\n      \"pack\": \"bench-web\",\n      \"recipe\": \"add-hero\",\n      \"output\": {\n        \"written\": [\n          \"src/hero.ts\"\n        ],\n        \"skipped\": []\n      }\n    },\n    {\n      \"id\": \"theme\",\n      \"pack\": \"bench-web\",\n      \"r",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 5,
+      "costUsd": 0.00195005,
+      "inputTokens": 10414,
+      "outputTokens": 943,
+      "modelMs": 19353,
+      "wallMs": 22045
+    },
+    {
+      "arm": "baka",
+      "model": "haiku",
+      "task": "hero-theme-page",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": false,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 67
+        },
+        {
+          "id": "blurb",
+          "chars": 157
+        },
+        {
+          "id": "body",
+          "chars": 637
+        }
+      ],
+      "note": "{\n  \"status\": \"FAILED\",\n  \"completedSteps\": [\n    {\n      \"id\": \"s1\",\n      \"pack\": \"bench-web\",\n      \"recipe\": \"add-hero\",\n      \"output\": {\n        \"written\": [\n          \"src/hero.ts\"\n        ],\n        \"skipped\": []\n      }\n    },\n    {\n      \"id\": \"s2\",\n      \"pack\": \"bench-web\",\n      \"recipe",
+      "files": 0,
+      "pathsMatch": false,
+      "exact": false,
+      "lineF1": 0,
+      "requirementsMet": false,
+      "treeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "calls": 5,
+      "costUsd": 0.00208485,
+      "inputTokens": 10563,
+      "outputTokens": 1153,
+      "modelMs": 20704,
+      "wallMs": 23131
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "theme",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [],
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "71d508c438d0d48eed8a9b62328a5a00387ef4c72a18a0c1d56b435183ce8def",
+      "calls": 1,
+      "costUsd": 0.009222600000000001,
+      "inputTokens": 2994,
+      "outputTokens": 88,
+      "modelMs": 2527,
+      "wallMs": 4135
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "hero-theme-page",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 68
+        },
+        {
+          "id": "blurb",
+          "chars": 221
+        },
+        {
+          "id": "body",
+          "chars": 333
+        }
+      ],
+      "note": "",
+      "files": 4,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d926cd387b0c1beca1a6374e9594ec5479b6e241868c3c238a949268bd0b8ac0",
+      "calls": 5,
+      "costUsd": 0.034145800000000004,
+      "inputTokens": 10310,
+      "outputTokens": 532,
+      "modelMs": 23932,
+      "wallMs": 25068
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "hero-theme-page",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 73
+        },
+        {
+          "id": "blurb",
+          "chars": 206
+        },
+        {
+          "id": "body",
+          "chars": 332
+        }
+      ],
+      "note": "",
+      "files": 4,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d926cd387b0c1beca1a6374e9594ec5479b6e241868c3c238a949268bd0b8ac0",
+      "calls": 6,
+      "costUsd": 0.0324004,
+      "inputTokens": 12256,
+      "outputTokens": 588,
+      "modelMs": 23359,
+      "wallMs": 24731
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "hero-theme-page",
+      "trial": 1,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 73
+        },
+        {
+          "id": "blurb",
+          "chars": 163
+        },
+        {
+          "id": "body",
+          "chars": 385
+        }
+      ],
+      "note": "",
+      "files": 4,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d926cd387b0c1beca1a6374e9594ec5479b6e241868c3c238a949268bd0b8ac0",
+      "calls": 4,
+      "costUsd": 0.0532384,
+      "inputTokens": 8239,
+      "outputTokens": 605,
+      "modelMs": 13634,
+      "wallMs": 14959
+    },
+    {
+      "arm": "baka",
+      "model": "sonnet",
+      "task": "hero-theme-page",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 76
+        },
+        {
+          "id": "blurb",
+          "chars": 240
+        },
+        {
+          "id": "body",
+          "chars": 363
+        }
+      ],
+      "note": "",
+      "files": 4,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d926cd387b0c1beca1a6374e9594ec5479b6e241868c3c238a949268bd0b8ac0",
+      "calls": 5,
+      "costUsd": 0.028430200000000003,
+      "inputTokens": 10319,
+      "outputTokens": 559,
+      "modelMs": 24921,
+      "wallMs": 26312
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "hero-theme-page",
+      "trial": 2,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 72
+        },
+        {
+          "id": "blurb",
+          "chars": 191
+        },
+        {
+          "id": "body",
+          "chars": 360
+        }
+      ],
+      "note": "",
+      "files": 4,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d926cd387b0c1beca1a6374e9594ec5479b6e241868c3c238a949268bd0b8ac0",
+      "calls": 4,
+      "costUsd": 0.0394948,
+      "inputTokens": 8252,
+      "outputTokens": 514,
+      "modelMs": 13077,
+      "wallMs": 14524
+    },
+    {
+      "arm": "baka",
+      "model": "opus",
+      "task": "hero-theme-page",
+      "trial": 3,
+      "planOk": true,
+      "planExact": true,
+      "plan": [
+        {
+          "pack": "bench-web",
+          "recipe": "add-hero",
+          "params": {
+            "name": "salt-dock"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "set-theme",
+          "params": {
+            "accent": "#38d9a9",
+            "background": "#102a43",
+            "ink": "#f0f4f8",
+            "font": "Inter"
+          }
+        },
+        {
+          "pack": "bench-web",
+          "recipe": "add-page",
+          "params": {
+            "slug": "about",
+            "title": "About us"
+          }
+        }
+      ],
+      "applyOk": true,
+      "validated": true,
+      "slots": [
+        {
+          "id": "headline",
+          "chars": 62
+        },
+        {
+          "id": "blurb",
+          "chars": 213
+        },
+        {
+          "id": "body",
+          "chars": 298
+        }
+      ],
+      "note": "",
+      "files": 4,
+      "pathsMatch": true,
+      "exact": true,
+      "lineF1": 1,
+      "requirementsMet": true,
+      "treeHash": "d926cd387b0c1beca1a6374e9594ec5479b6e241868c3c238a949268bd0b8ac0",
+      "calls": 4,
+      "costUsd": 0.0408108,
+      "inputTokens": 8244,
+      "outputTokens": 583,
+      "modelMs": 13095,
+      "wallMs": 14358
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "theme",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.4186046511627907,
+      "requirementsMet": true,
+      "treeHash": "1c881e806be8e0b5bc22ef4ec905ef96051680f843d4f2a3bfb34111c4cd9dcc",
+      "calls": 1,
+      "costUsd": 0.0006137,
+      "inputTokens": 1872,
+      "outputTokens": 479,
+      "modelMs": 3759,
+      "wallMs": 3774
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "theme",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.36734693877551017,
+      "requirementsMet": true,
+      "treeHash": "1d94b031c2798377faf7950fe977e9ce349cefbca047e996502b6af131e83cef",
+      "calls": 1,
+      "costUsd": 0.00048916,
+      "inputTokens": 1872,
+      "outputTokens": 597,
+      "modelMs": 4724,
+      "wallMs": 4727
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "theme",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.31578947368421045,
+      "requirementsMet": true,
+      "treeHash": "df10830d674b048dcc961c7c537128e9fd58e2613c026fb1163bd276f377ec18",
+      "calls": 1,
+      "costUsd": 0.00052466,
+      "inputTokens": 1877,
+      "outputTokens": 666,
+      "modelMs": 5059,
+      "wallMs": 5062
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "theme",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.47619047619047616,
+      "requirementsMet": true,
+      "treeHash": "85c56591bdba0c86107bd8f628c8fc9a306b9315db5fdf36e49d3fabbb617b5b",
+      "calls": 1,
+      "costUsd": 0.009368,
+      "inputTokens": 1853,
+      "outputTokens": 196,
+      "modelMs": 4544,
+      "wallMs": 4550
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "theme",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.5,
+      "requirementsMet": true,
+      "treeHash": "b9db20e1d7429b9d46067c4d915fa41146375225724368f86892a7f6cd4d362b",
+      "calls": 1,
+      "costUsd": 0.0062127,
+      "inputTokens": 1852,
+      "outputTokens": 258,
+      "modelMs": 5103,
+      "wallMs": 5105
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "theme",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.42857142857142855,
+      "requirementsMet": true,
+      "treeHash": "013019e40729516c4216bd889383f59d220233649d91aa8aa69842e79779b030",
+      "calls": 1,
+      "costUsd": 0.0075747,
+      "inputTokens": 1850,
+      "outputTokens": 395,
+      "modelMs": 8173,
+      "wallMs": 8176
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "theme",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.22500000000000003,
+      "requirementsMet": true,
+      "treeHash": "3287f52c9ea9e5e436c4633aa9fc4b2b18adade082036a0fb325882042756573",
+      "calls": 1,
+      "costUsd": 0.027496,
+      "inputTokens": 1848,
+      "outputTokens": 636,
+      "modelMs": 6556,
+      "wallMs": 6560
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "theme",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.21686746987951805,
+      "requirementsMet": true,
+      "treeHash": "411569fab1f1e83e7302195493c6f38476b1bdd6aa66685233bb17f6f505488f",
+      "calls": 1,
+      "costUsd": 0.020557,
+      "inputTokens": 1849,
+      "outputTokens": 665,
+      "modelMs": 6459,
+      "wallMs": 6462
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "theme",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 1,
+      "pathsMatch": true,
+      "exact": false,
+      "lineF1": 0.21176470588235294,
+      "requirementsMet": true,
+      "treeHash": "77a1d9b4ce996e2ebdf03ab550d2624d797006533df1366005cefb1e69d3741d",
+      "calls": 1,
+      "costUsd": 0.020905,
+      "inputTokens": 1845,
+      "outputTokens": 684,
+      "modelMs": 7074,
+      "wallMs": 7077
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "hero-theme-page",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 4,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.1691542288557214,
+      "requirementsMet": true,
+      "treeHash": "f61ce16ec492b7f674fce07c21f300c9aef57969b9ba0000afa92bad5e03a7c4",
+      "calls": 1,
+      "costUsd": 0.0013316299999999999,
+      "inputTokens": 1900,
+      "outputTokens": 2281,
+      "modelMs": 10791,
+      "wallMs": 10816
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "hero-theme-page",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 6,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.18604651162790697,
+      "requirementsMet": true,
+      "treeHash": "03f7447f96ee6043939636d9152be53ef8390374d83f12c3f61bd1e8cc17291d",
+      "calls": 1,
+      "costUsd": 0.0246814,
+      "inputTokens": 1878,
+      "outputTokens": 2105,
+      "modelMs": 12752,
+      "wallMs": 12774
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "hero-theme-page",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 3,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.22564102564102564,
+      "requirementsMet": true,
+      "treeHash": "ff79d45f2a481d2d0853624f25548de62123ee877c3b16682d4f7f6d5f1fc9dc",
+      "calls": 1,
+      "costUsd": 0.0016955299999999998,
+      "inputTokens": 1902,
+      "outputTokens": 3008,
+      "modelMs": 13106,
+      "wallMs": 13126
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "hero-theme-page",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 6,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.2156862745098039,
+      "requirementsMet": true,
+      "treeHash": "35d7cbf80594cdc0fc7dae8f0d8ea6f91d713ec9d1f49a012584e8f59cfcb796",
+      "calls": 1,
+      "costUsd": 0.023629400000000002,
+      "inputTokens": 1880,
+      "outputTokens": 1999,
+      "modelMs": 13470,
+      "wallMs": 13499
+    },
+    {
+      "arm": "free",
+      "model": "haiku",
+      "task": "hero-theme-page",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 6,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.17857142857142858,
+      "requirementsMet": true,
+      "treeHash": "b5a79b40cb2c905033d32ffbf39f1dbef5b569c7eb229c550d2bd1ac8158bd59",
+      "calls": 1,
+      "costUsd": 0.0020959299999999998,
+      "inputTokens": 1899,
+      "outputTokens": 3810,
+      "modelMs": 15248,
+      "wallMs": 15266
+    },
+    {
+      "arm": "free",
+      "model": "sonnet",
+      "task": "hero-theme-page",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 6,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.2028985507246377,
+      "requirementsMet": true,
+      "treeHash": "38be5f100a0d5cea4762e316814d9af03565b5be72e0990d524cbfb4e56f386e",
+      "calls": 1,
+      "costUsd": 0.0255294,
+      "inputTokens": 1875,
+      "outputTokens": 2191,
+      "modelMs": 15487,
+      "wallMs": 15507
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "hero-theme-page",
+      "trial": 1,
+      "parsed": true,
+      "note": "",
+      "files": 15,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.07983193277310925,
+      "requirementsMet": true,
+      "treeHash": "129da51ad65d17fa96a9dda0d84838e7aee95351b489012dfec1abc541d19a7e",
+      "calls": 1,
+      "costUsd": 0.12894640000000002,
+      "inputTokens": 1869,
+      "outputTokens": 6087,
+      "modelMs": 43681,
+      "wallMs": 43689
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "hero-theme-page",
+      "trial": 3,
+      "parsed": true,
+      "note": "",
+      "files": 16,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.07692307692307693,
+      "requirementsMet": true,
+      "treeHash": "690428bdd549c15b914eb4d161801f0dbe65546a43faeaba40d6016b2ccf9f1b",
+      "calls": 1,
+      "costUsd": 0.1388664,
+      "inputTokens": 1874,
+      "outputTokens": 6581,
+      "modelMs": 48691,
+      "wallMs": 48695
+    },
+    {
+      "arm": "free",
+      "model": "opus",
+      "task": "hero-theme-page",
+      "trial": 2,
+      "parsed": true,
+      "note": "",
+      "files": 16,
+      "pathsMatch": false,
+      "exact": null,
+      "lineF1": 0.07265774378585085,
+      "requirementsMet": true,
+      "treeHash": "e2f6e08f4e173396acc2b36c46662c2f528fe1c900ac2470ed83fbd9ed0c414b",
+      "calls": 1,
+      "costUsd": 0.1587984,
+      "inputTokens": 1873,
+      "outputTokens": 7578,
+      "modelMs": 55971,
+      "wallMs": 55976
+    }
+  ]
+}
