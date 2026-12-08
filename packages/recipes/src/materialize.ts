@@ -33,6 +33,14 @@ import { compareUtf8 } from "./tree-hash.js"
 const SLOT_SYSTEM =
 	"Fill one named slot. Return JSON only matching the schema. Do not invent document structure. Do not add headings the hint did not ask for."
 
+/** The slot's cap in words with its unit, since a bare `max: 400` leaves a small model guessing what is counted. */
+function slotLimitLine(slot: SlotDecl): string {
+	if (slot.max === undefined) return ""
+	if (slot.kind === "list") return `limit: at most ${slot.max} items (a longer list is rejected)`
+	const target = Math.max(1, Math.floor(slot.max * 0.8))
+	return `limit: at most ${slot.max} characters, spaces included (a longer value is rejected); aim for about ${target}`
+}
+
 export async function fillSlot(
 	slot: SlotDecl,
 	params: Record<string, unknown>,
@@ -49,7 +57,7 @@ export async function fillSlot(
 				content: [
 					`id: ${slot.id}`,
 					`kind: ${slot.kind}`,
-					slot.max !== undefined ? `max: ${slot.max}` : "",
+					slotLimitLine(slot),
 					slot.item ? `item: ${slot.item}` : "",
 					`hint: ${slot.hint || "(none)"}`,
 					`params: ${canonicalJson(params)}`,

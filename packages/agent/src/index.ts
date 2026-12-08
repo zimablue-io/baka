@@ -291,6 +291,8 @@ export function createOrchestratePlanningStep(
 						content:
 							"You are the baka Orchestrator. You decompose a user intent into a sequence of steps. " +
 							"You may only use packs and recipes that appear in the provided pack catalog. " +
+							"Plan exactly what the intent asks for and nothing more: add a step only for something the intent names or clearly requires, " +
+							"and never add steps for good practice the intent did not ask for. One recipe already covers its own files, so do not add a second recipe for them. " +
 							"Each step is {id, pack, recipe, params} where params is a flat object whose keys are the exact param names declared in the catalog. " +
 							"Param values are JSON primitives (string, number, boolean) or arrays of strings. " +
 							'Do not wrap values in extra objects (e.g. {"name": {"value": "x"}} is wrong; {"name": "x"} is right). ' +

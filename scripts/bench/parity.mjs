@@ -20,7 +20,7 @@ import { tmpdir } from "node:os"
 import { dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { lineF1, maskSlots, requirementsMet, samePaths, samePlan, slotMarker, snapshotTree, treeHash } from "./lib.mjs"
-import { startShim } from "./shim.mjs"
+import { endpointResponder, startShim } from "./shim.mjs"
 import { CATALOG_DIRS, FREE_CONTEXT, SLOTS, TASKS } from "./tasks.mjs"
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..")
@@ -285,7 +285,16 @@ async function main() {
 	const effort = option("effort", "")
 	const out = option("out", join(tmpdir(), `baka-bench-${Date.now()}.json`))
 	const tasks = only === "all" ? TASKS : TASKS.filter((t) => only.split(",").includes(t.id))
-	const respond = oracleKind ? oracle(oracleKind) : undefined
+	// `--endpoint http://127.0.0.1:8080/v1 --models gemma-4-12b` asks that server instead of `claude -p`;
+	// `--constrain false` leaves the schema in the prompt and drops response_format (how the Claude models are asked).
+	const endpoint = option("endpoint", "")
+	const constrain = option("constrain", "true") !== "false"
+	const respond = oracleKind
+		? oracle(oracleKind)
+		: endpoint
+			? (body) => endpointResponder({ baseUrl: endpoint, model: names[0], constrain })(body)
+			: undefined
+	if (endpoint && names.length !== 1) throw new Error("--endpoint serves one model: pass --models <its name>")
 
 	const runs = existsSync(out) && process.argv.includes("--resume") ? JSON.parse(readFileSync(out, "utf8")).runs : []
 	const done = new Set(runs.map((r) => `${r.arm}|${r.model}|${r.task}|${r.trial}`))
