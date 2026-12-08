@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 `baka plan` takes an intent and the full catalog and returns a plan of recipe steps. The plan is validated against a schema, and a step that names a recipe not in the catalog is a hard error, so the planner is a fuzzy picker over declared recipes and never the product.
 
 Evidence: `apps/cli/src/commands/plan.ts`, `workflows/feature-planning/src/plan-intent.ts`, `docs/PHILOSOPHY.md`.

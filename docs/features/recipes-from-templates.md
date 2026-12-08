@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 A recipe is a named, repeatable unit inside a pack. Its files are templates with parameters, path containment and conditional files; running it returns a receipt with the changeset and an `outputTreeHash`, a sha256 over the sorted paths and content hashes. A dry run computes the same changeset and the hash and writes nothing. A recipe may have a compensating recipe that undoes it.
 
 Evidence: `packages/core`, `packages/engine`, `packages/recipes`, `docs/PACKS.md`, `docs/CONTRACT.md`.

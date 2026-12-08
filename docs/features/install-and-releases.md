@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 A shell installer needs only Node.js 24 and checks the download against a sha256. Releases are tarballs per package served from the install site and from GitHub releases; nothing is published to npm. The dashboard app hosts the install and its manifest.
 
 Evidence: `install.sh`, `scripts/stage-site.mjs`, `apps/dashboard`, `docs/PUBLISHING.md`.

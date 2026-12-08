@@ -2,8 +2,6 @@
 
 ## Summary
 
-Status: Built.
-
 A template may leave a named slot. A slot gets its value, in order, from the caller, the slot cache, a replayed record or a model. A run that reaches a slot with none writes nothing and reports the open slots. A model is passed with the call (any OpenAI-compatible endpoint) at temperature zero and its answer is cached by template, slot, params and model. Slot modes record and replay write a fresh fill or never call a model.
 
 Evidence: `packages/agent`, `packages/core`, `docs/PACKS.md`, `docs/CONTRACT.md`.
