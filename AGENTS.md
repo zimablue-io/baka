@@ -29,3 +29,17 @@ Frustration is the FAILURE signal, not the trigger: capture during the
 session, not after the user complains.
 
 NO BACKWARDS COMPATIBILITY, EVER: never keep legacy code, old versions, compatibility shims, fallbacks for old clients or migration paths for old installs. Delete legacy code instead of preserving it.
+
+## Architecture map (Nagare)
+
+This repo is scanned by `nagare` (on PATH after install). The graph is the compiler — do not invent callers or files.
+
+- Workbench: `nagare` (http://127.0.0.1:4141)
+- Overview: `nagare scan`
+- One symbol + its file: `nagare inspect <name-or-id> --json`
+- Saved flows: `nagare flows` and `nagare flow <name-or-id> --json`
+- Architecture issues: `nagare issues`
+- Commands: `nagare help`
+
+Ask Nagare before grepping architecture. Then edit the symbol's file. Do not load `nagare scan --json` into context.
+If this host can render MCP Apps, `nagare mcp` exposes inspect and flow tools that embed the same view in the thread.
