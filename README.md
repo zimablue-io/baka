@@ -318,7 +318,7 @@ baka pack create test-pack
 ├── scripts/                 # pack.mjs, release.sh, setup.sh, unlink-global.sh
 ├── dist-tarballs/           # Output of `pnpm run pack` (one tarball per published package)
 ├── SKILL.md                 # Declarative agent contract (Claude Code, Codex, Cursor, etc.)
-├── docs/                    # Philosophy, agent guide, pack authoring, publishing
+├── docs/                    # Purpose, features, philosophy, agent guide, pack authoring, publishing
 ├── pnpm-workspace.yaml
 ├── turbo.json
 └── package.json
