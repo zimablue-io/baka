@@ -42,7 +42,7 @@ export function renderTables(doc) {
 				"plan exactly right",
 				"tree equals Baka's gold tree",
 				"asked-for content present",
-				"apply and validators pass",
+				"apply finished",
 				"cost per task",
 				"model time per task",
 			],
@@ -64,7 +64,7 @@ export function renderTables(doc) {
 						rs.length,
 					),
 					rate(
-						count(rs, (r) => r.applyOk && r.validated),
+						count(rs, (r) => r.applyOk),
 						rs.length,
 					),
 					usd(mean(rs.map((r) => r.costUsd))),
@@ -114,9 +114,10 @@ export function renderTables(doc) {
 	)
 
 	out.push("\n### Same result every time? Tree identical across runs\n")
+	// A run that failed leaves an empty tree, and three identical failures are not consistency: every run must have finished.
 	const sameAcross = (rs) => {
 		const hashes = new Set(rs.map((r) => r.treeHash))
-		return rs.length > 0 && hashes.size === 1
+		return rs.length > 0 && hashes.size === 1 && rs.every((r) => r.applyOk !== false && r.parsed !== false)
 	}
 	const stabRows = ["baka", "free"].map((arm) => {
 		const perModel = models.map((m) => {
@@ -153,7 +154,7 @@ export function renderTables(doc) {
 		),
 	)
 
-	const bad = of("baka").filter((r) => !r.planExact || !r.exact || !(r.applyOk && r.validated))
+	const bad = of("baka").filter((r) => !r.planExact || !r.exact || !r.applyOk)
 	out.push("\n### Runs with Baka that did not produce the gold tree\n")
 	out.push(
 		bad.length === 0

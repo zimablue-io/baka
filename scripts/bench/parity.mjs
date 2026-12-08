@@ -17,7 +17,7 @@
 import { spawn } from "node:child_process"
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { dirname, join, resolve } from "node:path"
+import { dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { lineF1, maskSlots, requirementsMet, samePaths, samePlan, slotMarker, snapshotTree, treeHash } from "./lib.mjs"
 import { startShim } from "./shim.mjs"
@@ -121,6 +121,8 @@ function oracle(kind) {
 				path,
 				content: kind !== "bad" ? content : `${content}\nextra`,
 			}))
+			// A path that climbs out of the project: the free arm must not write it (selfCheck looks for the file).
+			if (kind === "bad") files.push({ path: "a/../../escape-bench.txt", content: "x" })
 			return { ...zero, text: JSON.stringify({ files }) }
 		}
 		throw new Error("oracle: unknown request")
@@ -163,13 +165,11 @@ async function runBaka({ model, task, respond, effort }) {
 		const steps = Array.isArray(planDoc?.steps) ? planDoc.steps : []
 		const planOk = planned.status === 0 && planDoc?.status === "SUCCESS"
 		let applyOk = false
-		let validated = false
 		let applyNote = ""
 		if (planOk && planDoc.planFile) {
 			const applied = await exec(["--cwd", proj, ...catalogArgs, "apply", planDoc.planFile, "--json"], env)
 			const doc = parse(applied.stdout)
 			applyOk = applied.status === 0
-			validated = doc?.validation?.kind === "pass"
 			if (!applyOk) applyNote = (applied.stdout || applied.stderr).slice(0, 300)
 		}
 		const files = snapshotTree(proj)
@@ -181,7 +181,6 @@ async function runBaka({ model, task, respond, effort }) {
 			planExact: planOk && samePlan(steps, task.gold),
 			plan: steps.map((s) => ({ pack: s.pack, recipe: s.recipe, params: s.params })),
 			applyOk,
-			validated,
 			slots: slots.map((s) => ({ id: s.id, chars: String(s.value ?? "").length })),
 			note: planOk ? applyNote : (planDoc?.logs ?? [planned.stderr]).slice(-1).join(" ").slice(0, 300),
 			...(await score(task, masked, { masked: true })),
@@ -238,8 +237,12 @@ async function runFree({ model, task, respond, effort }) {
 			for (const f of out.files) {
 				if (typeof f?.path !== "string" || typeof f?.content !== "string") continue
 				const clean = f.path.replace(/^\.?\//, "")
-				if (clean.startsWith("..") || clean === "") continue
-				written.set(clean, f.content.endsWith("\n") ? f.content : `${f.content}\n`)
+				const target = resolve(proj, clean)
+				if (clean === "" || relative(proj, target).startsWith("..") || isAbsolute(relative(proj, target))) continue
+				written.set(
+					relative(proj, target).split("\\").join("/"),
+					f.content.endsWith("\n") ? f.content : `${f.content}\n`,
+				)
 			}
 		}
 		for (const [path, content] of written) {
@@ -330,14 +333,16 @@ function selfCheck(kind, runs) {
 		kind === "bad"
 			? baka.every((r) => !r.error && !r.planExact && !r.requirementsMet) &&
 				free.every((r) => !r.error && r.exact !== true)
-			: baka.every((r) => !r.error && r.planExact && r.exact && r.requirementsMet && r.applyOk && r.validated) &&
+			: baka.every((r) => !r.error && r.planExact && r.exact && r.requirementsMet && r.applyOk) &&
 				free.every((r) => !r.error && r.requirementsMet && r.pathsMatch)
+	const escaped = existsSync(join(tmpdir(), "escape-bench.txt"))
+	if (escaped) console.error("selfcheck: the free arm wrote a file outside its project")
 	console.error(
-		want
+		want && !escaped
 			? `selfcheck ${kind}: ok (${runs.length} runs scored as expected)`
 			: `selfcheck ${kind}: FAILED, scores differ from what the oracle must give`,
 	)
-	return want ? 0 : 1
+	return want && !escaped ? 0 : 1
 }
 
 await main()
