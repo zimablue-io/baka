@@ -471,17 +471,16 @@ async function choosePacksForSharedRecipes(
 				},
 			],
 		}
-		let chosen = step.pack
+		let answered: string | null = null
 		try {
-			const answer = await provider.chat<{ pack: string }>(request)
-			const pack = holders.find((m) => m.name === answer.content.pack)
-			const recipe = pack?.recipes.find((r) => r.id === step.recipe)
-			if (pack && recipe && checkRecipeParams(recipe.params, step.params as Record<string, unknown>).ok)
-				chosen = pack.name
+			answered = (await provider.chat<{ pack: string }>(request)).content.pack
 		} catch {
 			// The first plan stands; a failed question must not lose it.
 		}
-		steps.push({ ...step, pack: chosen })
+		const pack = holders.find((m) => m.name === answered)
+		const recipe = pack?.recipes.find((r) => r.id === step.recipe)
+		const fits = recipe !== undefined && checkRecipeParams(recipe.params, step.params as Record<string, unknown>).ok
+		steps.push({ ...step, pack: pack && fits ? pack.name : step.pack })
 	}
 	return { resolvedSteps: steps }
 }
