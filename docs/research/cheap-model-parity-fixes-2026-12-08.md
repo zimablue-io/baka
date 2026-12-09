@@ -48,7 +48,7 @@ Without Baka (the model writes every file itself), on the bench's catalog: gemma
 
 ## What this does not show
 
-- **The 4B model picked the wrong recipe once, and nothing flagged it.** On the real catalog, "Scaffold a library package called queue-core" went to `agents-scaffold/scaffold` in all 3 trials (the right one is `ts-package/scaffold`). Nine packs have a recipe called `scaffold` and their descriptions do not tell a small model apart. The apply finished and wrote agent documents instead of a package. A plan cannot know the intent was misread; a catalog whose recipe descriptions name the thing they write would help, and that is not done.
+- **The 4B model picked the wrong recipe, and nothing flagged it. Addressed 2026-12-09, see below.** On the real catalog, "Scaffold a library package called queue-core" went to `agents-scaffold/scaffold` in all 3 trials (the right one is `ts-package/scaffold`). Nine packs have a recipe called `scaffold` and their descriptions do not tell a small model apart. The apply finished and wrote agent documents instead of a package.
 
 - **The three 12B failures in the schema-in-the-prompt run were not rerun.** They were slot text over its cap after two repairs (3 runs, 536 characters against 400), a dropped period (3) and the type-as-key param (3). The last two are fixed since; the slot overshoot is not: a model that gets no help from constrained decoding can still stay over its cap. Servers that enforce `maxLength` while decoding (llama.cpp with `response_format`) did not show it.
 - **Two intents were reworded after seeing results.** `ts-library` and `api-and-route` on the real catalog ended a value with the sentence's period or ran two ideas into one, and haiku's 5 misses there were that wording, not the model; after rewording, the 8 other tasks had 24 of 24 gold trees and the 2 reworded ones 6 of 6. The final run of all 10 tasks is the 30 of 30 above.
@@ -66,3 +66,21 @@ pnpm bench:parity --models haiku --arms baka --trials 3 --out results.json
 pnpm bench:parity --endpoint http://127.0.0.1:8080/v1 --models gemma-4-12b --trials 3 --concurrency 1 --out local.json
 pnpm bench:report results.json
 ```
+
+## A shared recipe id is asked on its own (2026-12-09)
+
+A step whose recipe id several packs declare is now asked once, separately: the intent and only the packs that share the recipe, with each pack's description, the recipe's description and its params. The model can answer only with one of those packs, and the answer is taken only when that pack's recipe accepts the params the step already has. A failed question leaves the plan as it was. The planner prompt also says the pack decides what a shared recipe makes, but only when the catalog has a shared id (`packages/agent/src/index.ts`, `choosePacksForSharedRecipes`).
+
+Measured on the ported `baka-modules` catalog (13 packs, 29 recipes, 10 tasks, 3 trials, 30 runs per arm), `gemma-4-E4B` (`gemma-4-E4B-it-UD-Q4_K_XL.gguf`, llama.cpp, constrained decoding), the same server for both arms, main at `184e456` against this change:
+
+| | before | after |
+|---|---|---|
+| trees equal to gold | 24 of 30 | 30 of 30 |
+| plans exactly right | 24 of 30 | 27 of 30 |
+| applies that finished | 29 of 30 | 30 of 30 |
+| average seconds a task | 31.6 | 34.8 |
+| average model calls a task | 2.53 | 2.00 |
+
+`ts-library` chose `agents-scaffold/scaffold` in 3 of 3 trials before and `ts-package/scaffold` in 3 of 3 after; `two-node-libs` went from 0 of 3 exact plans to 3 of 3 (one apply had failed). The extra call is one short question on each step with a shared id, so a task that was already right (`react-lib`) goes from 1 call to 2; the average fell because the runs that picked the wrong `scaffold` took more calls: `ts-library` took 9 calls a task before and 2 after, `two-node-libs` 8.3 and 3.0 (measured; the extra time after is 3.2 s a task, from one run per arm and not tested for noise).
+
+What it does not show: the 3 "plans exactly right" lost are `package-and-script`, whose trees equal gold; the model wrote default-valued params (`kind: "library"`, `dir: "packages"`) that the strict plan comparison counts as a mismatch (it was 3 of 3 exact before). Whether the added prompt sentence causes that is not tested. The `ts-library` intent in this task file is the reworded one. One run per setting. This "before" arm (24 of 30 trees) is lower than the earlier real-catalog row above (27 of 30 trees): the catalog is the ported copy, not the first mechanical conversion, and the gap is the size of the run-to-run noise at 30 runs, as large as the plans-exactly-right gain here. The fix was written for the `scaffold` misplan before this run; the only measure that clearly moved is trees equal to gold (24 to 30), and that rests on `ts-library` and `two-node-libs`.

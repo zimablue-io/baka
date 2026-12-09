@@ -294,6 +294,9 @@ export function createOrchestratePlanningStep(
 							"You may only use packs and recipes that appear in the provided pack catalog. " +
 							"Copy values from the intent exactly as written, including punctuation. " +
 							"Give a param only when the intent states its value or the recipe requires it; leave every other param out; where a default is listed it is applied for you. Never make up a value the intent does not give, such as a description. " +
+							(hasSharedRecipeIds(input.availablePacks)
+								? "The same recipe id can exist in several packs and the pack decides what it makes: choose the pack whose description fits the intent. "
+								: "") +
 							"Plan exactly what the intent asks for and nothing more: add a step only for something the intent names or clearly requires, " +
 							"and never add steps for good practice the intent did not ask for. One recipe already covers its own files, so do not add a second recipe for them. " +
 							"Each step is {id, pack, recipe, params} where params is a flat object whose keys are the exact param names declared in the catalog. " +
@@ -339,6 +342,13 @@ export function createOrchestratePlanningStep(
 					}
 					normalized = normalizePlan(response.content)
 				}
+				normalized = await choosePacksForSharedRecipes(
+					provider,
+					modelFromState,
+					input.intent,
+					normalized,
+					input.availablePacks,
+				)
 				return {
 					success: true,
 					output: normalized,
@@ -393,6 +403,86 @@ function planProblems(plan: ResolvedPlan, packs: readonly PackManifest[]): strin
 		}
 	}
 	return problems
+}
+
+/** The packs that declare a recipe id; more than one means the id alone does not say what is made. */
+export function packsSharingRecipe(recipeId: string, packs: readonly PackManifest[]): PackManifest[] {
+	const holders = packs.filter((m) => m.recipes.some((r) => r.id === recipeId))
+	return holders.length > 1 ? holders : []
+}
+
+function hasSharedRecipeIds(packs: readonly PackManifest[]): boolean {
+	const seen = new Set<string>()
+	for (const m of packs) {
+		for (const r of m.recipes) {
+			if (seen.has(r.id)) return true
+			seen.add(r.id)
+		}
+	}
+	return false
+}
+
+/**
+ * A step whose recipe id several packs declare (nine packs have a `scaffold`) is the one place a small model reads a
+ * large catalog and picks the wrong pack without anything noticing. Each such step is asked once, on its own: the
+ * intent and only the packs that share the recipe, with what each says. The answer can only be one of those packs, and it
+ * is taken only when that pack's recipe accepts the params the step already has. A failed question leaves the plan as it is.
+ */
+async function choosePacksForSharedRecipes(
+	provider: LLMProvider,
+	model: string,
+	intent: string,
+	plan: ResolvedPlan,
+	packs: readonly PackManifest[],
+): Promise<ResolvedPlan> {
+	const steps = []
+	for (const step of plan.resolvedSteps) {
+		const holders = packsSharingRecipe(step.recipe, packs)
+		const names = holders.map((m) => m.name)
+		const [first, ...rest] = names
+		if (first === undefined || !names.includes(step.pack)) {
+			steps.push(step)
+			continue
+		}
+		const candidates = holders
+			.map((m) => {
+				const recipe = m.recipes.find((r) => r.id === step.recipe)
+				const params = recipe?.params.map((p) => `${p.name}${p.required ? " (required)" : ""}`).join(", ") || "(none)"
+				return `pack: ${m.name}\n  description: ${m.description || "(no description)"}\n  recipe description: ${recipe?.description ?? ""}\n  params: ${params}`
+			})
+			.join("\n\n")
+		const request: LLMRequest = {
+			model,
+			temperature: 0.0,
+			responseSchema: z.object({ pack: z.enum([first, ...rest]) }),
+			messages: [
+				{
+					role: "system",
+					content:
+						"You are the baka Orchestrator. Several packs have a recipe with the same id, and each makes something different. " +
+						"Choose the one pack whose recipe makes what the intent asks for. Respond with a single JSON object; no prose.",
+				},
+				{
+					role: "user",
+					content:
+						`Intent: ${intent}\n\nThe plan runs the recipe "${step.recipe}" in step ${step.id}; it is now set to the pack ${step.pack}. ` +
+						`These ${holders.length} packs have that recipe:\n\n${candidates}\n\n` +
+						`Respond with {"pack": "<one of: ${names.join(", ")}>"}`,
+				},
+			],
+		}
+		let answered: string | null = null
+		try {
+			answered = (await provider.chat<{ pack: string }>(request)).content.pack
+		} catch {
+			// The first plan stands; a failed question must not lose it.
+		}
+		const pack = holders.find((m) => m.name === answered)
+		const recipe = pack?.recipes.find((r) => r.id === step.recipe)
+		const fits = recipe !== undefined && checkRecipeParams(recipe.params, step.params as Record<string, unknown>).ok
+		steps.push({ ...step, pack: pack && fits ? pack.name : step.pack })
+	}
+	return { resolvedSteps: steps }
 }
 
 function buildPlanningPrompt(intent: string, packs: PackManifest[]): string {
