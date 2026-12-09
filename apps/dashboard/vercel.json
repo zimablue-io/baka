@@ -1,9 +1,14 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"git": {
+		"deploymentEnabled": {
+			"**": false,
+			"main": true
+		}
+	},
 	"framework": null,
 	"buildCommand": "cd ../.. && pnpm run site",
 	"outputDirectory": "dist/client",
-	"ignoreCommand": "node ../../scripts/ignore-build.mjs dashboard",
 	"headers": [
 		{
 			"source": "/(install|install.sh)",

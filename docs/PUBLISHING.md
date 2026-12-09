@@ -12,7 +12,7 @@ curl -fsSL https://baka.dashboard.zimablue.io/install.sh | sh
 
 installs from it with no clone and no build, and ends on the handshake. `/releases/latest/` always holds the newest version and `/releases/v<version>/` keeps each one. For a library embed: `npm install https://baka.dashboard.zimablue.io/releases/latest/baka-core.tgz` (its `@baka/protocol` dependency resolves from the same release).
 
-A push that touches nothing the build uses is skipped (`ignoreCommand` in `apps/dashboard/vercel.json`), so a path the site build starts reading belongs in that list. The site is public and has no gate: it serves the build, the licenses inside it, and nothing else.
+A push that touches nothing the build uses is skipped (Vercel's Skip deployments), so a path the site build starts reading belongs in that list. The site is public and has no gate: it serves the build, the licenses inside it, and nothing else.
 
 ## GitHub releases
 
