@@ -286,6 +286,9 @@ export function createOrchestratePlanningStep(
 
 		execute: async (input, state): Promise<StepResponse<PlanningOutput, null>> => {
 			try {
+				const modelFromState = typeof state.artifacts?.model === "string" ? (state.artifacts.model as string) : ""
+				// A large catalog is narrowed to the packs the intent needs before the planner reads it (see narrowCatalog).
+				const planningPacks = await narrowCatalog(provider, modelFromState, input.intent, input.availablePacks)
 				const messages: LLMMessage[] = [
 					{
 						role: "system",
@@ -306,11 +309,10 @@ export function createOrchestratePlanningStep(
 					},
 					{
 						role: "user",
-						content: buildPlanningPrompt(input.intent, input.availablePacks),
+						content: buildPlanningPrompt(input.intent, planningPacks),
 					},
 				]
 
-				const modelFromState = typeof state.artifacts?.model === "string" ? (state.artifacts.model as string) : ""
 				const request: LLMRequest = {
 					model: modelFromState,
 					messages,
@@ -371,6 +373,68 @@ export function createOrchestratePlanningStep(
 			// call this on rollback, but the body is a no-op by design.
 		},
 	}
+}
+
+/**
+ * The size, in characters of the pack catalog as the planner reads it, above which the catalog is narrowed first.
+ * The real baka-modules catalog (13 packs, 29 recipes) is about 8.8k tokens; a catalog under this size is read whole.
+ */
+export const NARROW_CATALOG_ABOVE_CHARS = 12_000
+
+/** What the planner would read for these packs; the size that decides whether the catalog is narrowed. */
+export function catalogPromptSize(packs: PackManifest[]): number {
+	return buildPlanningPrompt("", packs).length
+}
+
+/**
+ * A large catalog is the reason a small model plans slowly (an 8.8k-token prompt took 12 to 105 s a task on a local
+ * model). Above NARROW_CATALOG_ABOVE_CHARS the model is first shown one short line per pack (name, description, recipe ids)
+ * and names the packs the intent needs; the planner then reads the full recipes of those packs, and of the packs they
+ * depend on, only. An empty answer, an unknown name or a failed call leaves the whole catalog, so narrowing can only
+ * shrink the prompt, never lose the plan. A plan step may still name a pack that was left out: the catalog it is checked
+ * against, and the shared-recipe question, stay the whole one.
+ */
+async function narrowCatalog(
+	provider: LLMProvider,
+	model: string,
+	intent: string,
+	packs: PackManifest[],
+): Promise<PackManifest[]> {
+	const [first, ...rest] = packs.map((m) => m.name)
+	if (first === undefined || catalogPromptSize(packs) <= NARROW_CATALOG_ABOVE_CHARS) return packs
+	const lines = packs
+		.map(
+			(m) =>
+				`- ${m.name}: ${m.description || "(no description)"} Recipes: ${m.recipes.map((r) => r.id).join(", ") || "(none)"}`,
+		)
+		.join("\n")
+	let chosen: string[] = []
+	try {
+		const answer = await provider.chat<{ packs: string[] }>({
+			model,
+			temperature: 0.0,
+			responseSchema: z.object({ packs: z.array(z.enum([first, ...rest])) }),
+			messages: [
+				{
+					role: "system",
+					content:
+						"You are the baka Orchestrator. Pick the packs a plan for the intent will use. Name every pack the intent needs, and no others; " +
+						"a recipe id such as scaffold can exist in several packs, so choose by what the pack makes. Respond with a single JSON object; no prose.",
+				},
+				{
+					role: "user",
+					content: `Intent: ${intent}\n\nPacks:\n${lines}\n\nRespond with {"packs": ["<pack name>", ...]}`,
+				},
+			],
+		})
+		chosen = Array.isArray(answer.content.packs) ? answer.content.packs : []
+	} catch {
+		return packs // the whole catalog stands; a failed question must not lose the plan
+	}
+	const wanted = new Set(chosen)
+	for (const m of packs) if (wanted.has(m.name)) for (const dep of m.dependencies) wanted.add(dep)
+	const narrowed = packs.filter((m) => wanted.has(m.name))
+	return narrowed.length > 0 ? narrowed : packs
 }
 
 /** How many times a plan with an unknown pack, recipe or param is sent back to the model. */
