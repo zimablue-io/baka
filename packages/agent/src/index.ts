@@ -318,6 +318,7 @@ export function createOrchestratePlanningStep(
 					messages,
 					responseSchema: PLANNING_OUTPUT_SCHEMA,
 					temperature: 0.0,
+					providerOptions: NO_THINKING,
 				}
 
 				let response = await provider.chat<ResolvedPlan>(request)
@@ -413,6 +414,7 @@ async function narrowCatalog(
 		const answer = await provider.chat<{ packs: string[] }>({
 			model,
 			temperature: 0.0,
+			providerOptions: NO_THINKING,
 			responseSchema: z.object({ packs: z.array(z.enum([first, ...rest])) }),
 			messages: [
 				{
@@ -436,6 +438,12 @@ async function narrowCatalog(
 	const narrowed = packs.filter((m) => wanted.has(m.name))
 	return narrowed.length > 0 ? narrowed : packs
 }
+
+/**
+ * Planning answers are short JSON choices, so the model is not left to think first: with thinking on, a 12B model took
+ * about two minutes a task on the real catalog; with it off, about 25 s, with the same trees. Slot filling already does this.
+ */
+const NO_THINKING = { chat_template_kwargs: { enable_thinking: false } } as const
 
 /** How many times a plan with an unknown pack, recipe or param is sent back to the model. */
 const MAX_PLAN_REPAIRS = 2
@@ -518,6 +526,7 @@ async function choosePacksForSharedRecipes(
 		const request: LLMRequest = {
 			model,
 			temperature: 0.0,
+			providerOptions: NO_THINKING,
 			responseSchema: z.object({ pack: z.enum([first, ...rest]) }),
 			messages: [
 				{

@@ -114,3 +114,22 @@ describe("a large catalog is narrowed to the packs the intent needs before the p
 		expect(result.success).toBe(true)
 	})
 })
+
+describe("planning answers are asked with thinking off", () => {
+	it("sends it on the pack question and the plan", async () => {
+		const { seen } = await planWith(LARGE, [{ packs: ["beta"] }, plan("beta")])
+		expect(seen).toHaveLength(2)
+		for (const request of seen)
+			expect(request.providerOptions).toEqual({ chat_template_kwargs: { enable_thinking: false } })
+	})
+
+	it("sends it on a plan repair too", async () => {
+		const { seen } = await planWith(SMALL, [
+			{ resolvedSteps: [{ id: "s1", pack: "nope", recipe: "x", params: {} }] },
+			plan("beta"),
+		])
+		expect(seen.length).toBeGreaterThan(1)
+		for (const request of seen)
+			expect(request.providerOptions).toEqual({ chat_template_kwargs: { enable_thinking: false } })
+	})
+})
