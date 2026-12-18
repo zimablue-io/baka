@@ -7,7 +7,8 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const file = join(dirname(fileURLToPath(import.meta.url)), "docs-drift.mjs")
-const text = readFileSync(file, "utf8")
+// A checkout on Windows may turn line ends into CRLF; the sha is of the LF text.
+const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n")
 const sha = /^\/\/ body-sha256: ([0-9a-f]{64})$/m.exec(text)?.[1]
 const body = text.slice(text.indexOf("\n\n", text.indexOf("body-sha256")) + 2)
 if (sha !== createHash("sha256").update(body).digest("hex")) {
