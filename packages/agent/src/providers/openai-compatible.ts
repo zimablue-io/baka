@@ -20,6 +20,8 @@ import { z } from "zod"
 export class OpenAICompatibleProvider implements LLMProvider {
 	readonly name = "openai-compatible"
 	private readonly config: ResolvedLLMConfig
+	/** Set once this endpoint answered 400/422 to a request carrying `chat_template_kwargs`: it is not sent again. */
+	private rejectsTemplateKwargs = false
 
 	constructor(config: ResolvedLLMConfig) {
 		this.config = config
@@ -69,7 +71,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
 			}
 		}
 
-		const response = await fetchWithTimeout(url, body, this.config, request)
+		const response = await this.post(url, body, request)
 		let text: unknown = response.choices?.[0]?.message?.content
 		// Gemma 4 (and similar) can spend the whole budget on
 		// `reasoning_content` and leave `content` empty. One retry
@@ -80,7 +82,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
 				max_tokens: Math.max(Number(body.max_tokens) || 0, 1024),
 				chat_template_kwargs: { enable_thinking: false },
 			}
-			const retried = await fetchWithTimeout(url, retryBody, this.config, request)
+			const retried = await this.post(url, retryBody, request)
 			text = retried.choices?.[0]?.message?.content
 			if (typeof text !== "string" || text.trim() === "") {
 				throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, "openai-compatible: empty or non-string content in response")
@@ -108,7 +110,25 @@ export class OpenAICompatibleProvider implements LLMProvider {
 					`openai-compatible: response did not match schema after ${MAX_REPAIRS} repair attempts: ${problem}`,
 				)
 			}
-			answer = await tryRepair(url, body, this.config, request, answer, problem)
+			answer = await tryRepair((b) => this.post(url, b, request), body, request, answer, problem)
+		}
+	}
+
+	/**
+	 * `chat_template_kwargs` is a llama.cpp / vLLM extension. A strict OpenAI-compatible endpoint refuses the unknown
+	 * field with a 400 (or 422). Such an endpoint gets the same request once more without it, and is not sent it again.
+	 */
+	private async post(url: string, body: Record<string, unknown>, request: LLMRequest): Promise<WireResponse> {
+		if (!("chat_template_kwargs" in body)) return fetchWithTimeout(url, body, this.config, request)
+		const { chat_template_kwargs: _kwargs, ...withoutKwargs } = body
+		if (this.rejectsTemplateKwargs) return fetchWithTimeout(url, withoutKwargs, this.config, request)
+		try {
+			return await fetchWithTimeout(url, body, this.config, request)
+		} catch (err) {
+			const status = (err as { httpStatus?: number }).httpStatus
+			if (status !== 400 && status !== 422) throw err
+			this.rejectsTemplateKwargs = true
+			return fetchWithTimeout(url, withoutKwargs, this.config, request)
 		}
 	}
 }
@@ -147,9 +167,12 @@ async function fetchWithTimeout(
 		})
 		if (!res.ok) {
 			const text = await res.text().catch(() => "")
-			throw makeError(
-				BAKA_EXIT_CODE.UNAVAILABLE,
-				`openai-compatible: ${res.status} ${res.statusText} from ${url}: ${text.slice(0, 500)}`,
+			throw Object.assign(
+				makeError(
+					BAKA_EXIT_CODE.UNAVAILABLE,
+					`openai-compatible: ${res.status} ${res.statusText} from ${url}: ${text.slice(0, 500)}`,
+				),
+				{ httpStatus: res.status },
 			)
 		}
 		return (await res.json()) as WireResponse
@@ -157,6 +180,7 @@ async function fetchWithTimeout(
 		if ((err as Error).name === "AbortError") {
 			throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, `openai-compatible: request to ${url} timed out after ${timeout}ms`)
 		}
+		if ((err as { httpStatus?: number }).httpStatus !== undefined) throw err
 		const message = err instanceof Error ? err.message : String(err)
 		throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, `openai-compatible: request to ${url} failed: ${message}`)
 	} finally {
@@ -165,9 +189,8 @@ async function fetchWithTimeout(
 }
 
 async function tryRepair(
-	url: string,
+	send: (body: Record<string, unknown>) => Promise<WireResponse>,
 	body: Record<string, unknown>,
-	config: ResolvedLLMConfig,
 	request: LLMRequest,
 	previousText: string,
 	problem: string,
@@ -182,7 +205,7 @@ async function tryRepair(
 				`Respond with a single valid JSON object that satisfies the schema. No prose, no markdown fences.`,
 		},
 	]
-	const res = await fetchWithTimeout(url, { ...body, messages: repairMessages.map(toWireMessage) }, config, request)
+	const res = await send({ ...body, messages: repairMessages.map(toWireMessage) })
 	const text = res.choices?.[0]?.message?.content
 	if (typeof text !== "string" || text.trim() === "") {
 		throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, "openai-compatible: repair attempt returned empty content")
