@@ -1,11 +1,10 @@
 #!/usr/bin/env node
-// VENDORED. Built from zimablue-io/moralo (scripts/docs-drift.mjs with packages/documents) at 58542aa. Edit it there and rebuild; never edit this file.
-// Rebuild, from a moralo checkout: esbuild scripts/docs-drift.mjs --bundle --platform=node --format=esm --target=node24 --banner:js=<this comment> --outfile=<repo>/scripts/docs-drift.mjs
+// VENDORED. Generated from zimablue-io/moralo (scripts/docs-drift.mjs with packages/documents and packages/runner/src/docs-check.ts). Never edit this file: change it in moralo and run `pnpm vendor:docs-drift <this repository>` there.
+// body-sha256: c74bb434c5bf5a86095b6ef0ef7cf85dda59ed249bb51ede66fdafd0a5c55264
+
 
 // scripts/docs-drift.mjs
-import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // packages/documents/src/drift-references.ts
@@ -261,11 +260,17 @@ var symbolParts = (symbol) => {
   const parts = symbol.split(".");
   return parts.length > 1 && FILE_ENDING.test(`.${parts.at(-1) ?? ""}`) ? [] : parts;
 };
+function unboundPlannedStep(doc, name) {
+  const line = stepLine(doc.content, name);
+  const message = `${doc.path}:${line} plans "${name}" but names no code symbol in backticks, so the check cannot tell when it is built`;
+  return line === null ? [] : [{ kind: "unbound-planned-step", severity: "soft", path: doc.path, line, message, evidence: [name], edit: null }];
+}
 function symbolFindings(doc, hasSymbol) {
   if (!isFeaturePath(doc.path)) return [];
   const lines = doc.content.split(/\r?\n/);
   return featureFlows(doc.content).flatMap(
     (flow) => flow.steps.flatMap((step) => {
+      if (step.symbol === null && step.planned) return unboundPlannedStep(doc, step.name);
       const parts = step.symbol === null ? [] : symbolParts(step.symbol);
       const line = step.symbol === null ? null : stepLine(doc.content, `\`${step.symbol}\``);
       if (step.symbol === null || parts.length === 0 || line === null) return [];
@@ -360,14 +365,19 @@ function driftFindings(input) {
 }
 var hardDrift = (findings) => findings.filter((finding) => finding.severity === "hard");
 
-// scripts/docs-drift.mjs
+// packages/runner/src/docs-check.ts
+import { execFileSync } from "node:child_process";
+import { existsSync, lstatSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+var GIT_TIMEOUT_MS = 6e4;
 function git(root, args) {
   try {
-    return execFileSync("git", args, {
+    return execFileSync("git", [...args], {
       cwd: root,
       encoding: "utf8",
       maxBuffer: 256 * 1024 * 1024,
-      stdio: ["ignore", "pipe", "ignore"]
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout: GIT_TIMEOUT_MS
     });
   } catch {
     return null;
@@ -377,14 +387,12 @@ var symbolAsker = (root) => (name) => {
   try {
     execFileSync("git", ["grep", "-qwF", "--untracked", "-e", name, "--", ".", ":(exclude)*.md"], {
       cwd: root,
-      stdio: "ignore"
+      stdio: "ignore",
+      timeout: GIT_TIMEOUT_MS
     });
     return true;
   } catch (error) {
-    return (
-      /** @type {{ status?: number }} */
-      error.status !== 1
-    );
+    return error.status !== 1;
   }
 };
 var ignoredAsker = (root) => (path) => git(root, ["check-ignore", "-q", "--", path]) !== null;
@@ -405,7 +413,7 @@ function checkDocs(root) {
   const listed = git(root, ["ls-files", "-z", "--cached", "--others", "--exclude-standard"]);
   if (listed === null) throw new Error(`${root} is not a git checkout`);
   const files = [...new Set(listed.split("\0").filter(Boolean))].filter((file) => existsSync(join(root, file)));
-  const paths = files.filter(isDriftDocument);
+  const paths = files.filter((file) => isDriftDocument(file) && !lstatSync(join(root, file)).isSymbolicLink());
   if (paths.length === 0) return [];
   const documents = paths.map((path) => ({ path, content: readFileSync(join(root, path), "utf8") }));
   return driftFindings({
@@ -416,6 +424,8 @@ function checkDocs(root) {
     changedSince: changedSince(root, paths)
   });
 }
+
+// scripts/docs-drift.mjs
 var lineOf = (finding) => `${finding.severity === "hard" ? "error" : "note "}  ${finding.message}${finding.edit ? "  (fix: drop the mark)" : ""}`;
 function print(findings, all) {
   const hard = hardDrift(findings);
