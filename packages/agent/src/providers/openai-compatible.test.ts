@@ -1,3 +1,5 @@
+import { createServer, type Server } from "node:http"
+import type { AddressInfo } from "node:net"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { z } from "zod"
 import { OpenAICompatibleProvider } from "./openai-compatible"
@@ -201,5 +203,72 @@ describe("OpenAICompatibleProvider", () => {
 				responseSchema: z.object({ ok: z.boolean() }),
 			}),
 		).rejects.toThrow(/500/)
+	})
+})
+
+// A strict OpenAI-compatible stand-in: it refuses any field the OpenAI chat schema does not have, like a hosted endpoint.
+const OPENAI_FIELDS = new Set(["model", "messages", "temperature", "max_tokens", "stream", "seed", "response_format"])
+
+async function strictEndpoint(): Promise<{ server: Server; url: string; bodies: Array<Record<string, unknown>> }> {
+	const bodies: Array<Record<string, unknown>> = []
+	const server = createServer((req, res) => {
+		let raw = ""
+		req.on("data", (c) => {
+			raw += c
+		})
+		req.on("end", () => {
+			const body = JSON.parse(raw) as Record<string, unknown>
+			bodies.push(body)
+			const unknown = Object.keys(body).filter((k) => !OPENAI_FIELDS.has(k))
+			res.setHeader("Content-Type", "application/json")
+			if (unknown.length > 0) {
+				res.statusCode = 400
+				res.end(JSON.stringify({ error: { message: `Unrecognized request argument supplied: ${unknown.join(", ")}` } }))
+				return
+			}
+			res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ ok: true }) } }], usage: {} }))
+		})
+	})
+	await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve))
+	return { server, url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, bodies }
+}
+
+describe("OpenAICompatibleProvider against a strict endpoint", () => {
+	const ask = (p: OpenAICompatibleProvider) =>
+		p.chat<{ ok: boolean }>({
+			model: "",
+			messages: [{ role: "user", content: "hi" }],
+			responseSchema: z.object({ ok: z.boolean() }),
+			providerOptions: { chat_template_kwargs: { enable_thinking: false } },
+		})
+
+	it("retries once without chat_template_kwargs on a 400, then stops sending it", async () => {
+		const { server, url, bodies } = await strictEndpoint()
+		try {
+			const p = new OpenAICompatibleProvider({ ...baseConfig, baseUrl: url })
+			expect((await ask(p)).content).toEqual({ ok: true })
+			expect(bodies.map((b) => "chat_template_kwargs" in b)).toEqual([true, false])
+			expect((await ask(p)).content).toEqual({ ok: true })
+			expect(bodies.map((b) => "chat_template_kwargs" in b)).toEqual([true, false, false])
+		} finally {
+			server.close()
+		}
+	})
+
+	it("still sends chat_template_kwargs to an endpoint that accepts it", async () => {
+		const fetch = mockFetchOnce({ choices: [{ message: { content: JSON.stringify({ ok: true }) } }], usage: {} })
+		await ask(new OpenAICompatibleProvider(baseConfig))
+		const [, init] = fetch.mock.calls[0] as [string, RequestInit]
+		expect(JSON.parse(init.body as string)).toHaveProperty("chat_template_kwargs")
+		expect(fetch).toHaveBeenCalledOnce()
+	})
+
+	it("does not retry a 400 on a request that carried no chat_template_kwargs", async () => {
+		const fetch = mockFetchOnce({ error: "bad" }, { status: 400, statusText: "Bad Request" })
+		const p = new OpenAICompatibleProvider(baseConfig)
+		await expect(
+			p.chat({ model: "", messages: [{ role: "user", content: "hi" }], responseSchema: z.object({ ok: z.boolean() }) }),
+		).rejects.toThrow(/400/)
+		expect(fetch).toHaveBeenCalledOnce()
 	})
 })
