@@ -34,6 +34,7 @@
 			"!pnpm-lock.yaml",
 			"!.nagare/flows.json",
 			"!scripts/docs-drift.mjs",
+			"!scripts/check-vendored.mjs",
 			"!**/routeTree.gen.ts"
 		]
 	},

@@ -1,4 +1,5 @@
 #!/bin/sh
-# The purpose and feature documents (docs/purpose.md, docs/features/) must still match the repository.
+# The purpose and feature documents (docs/purpose.md, docs/features/) must still match the repository, and the copy of the check must still be the one moralo wrote.
 root="$(git rev-parse --show-toplevel)"
+node "$root/scripts/check-vendored.mjs" || exit 1
 exec node "$root/scripts/docs-drift.mjs" "$root"
