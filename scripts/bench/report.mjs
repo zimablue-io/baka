@@ -45,6 +45,9 @@ export function renderTables(doc) {
 				"apply finished",
 				"cost per task",
 				"model time per task",
+				"model calls per task",
+				"prompt tokens per task",
+				"largest single prompt (tokens)",
 			],
 			models.map((m) => {
 				const rs = of("baka", m)
@@ -69,6 +72,9 @@ export function renderTables(doc) {
 					),
 					usd(mean(rs.map((r) => r.costUsd))),
 					secs(mean(rs.map((r) => r.modelMs))),
+					mean(rs.map((r) => r.calls)).toFixed(1),
+					Math.round(mean(rs.map((r) => r.inputTokens))),
+					Math.max(0, ...rs.map((r) => r.largestPromptTokens)),
 				]
 			}),
 		),

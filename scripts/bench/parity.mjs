@@ -94,6 +94,7 @@ function ledgerTotals(ledger) {
 		calls: ledger.length,
 		costUsd: ledger.reduce((a, c) => a + c.costUsd, 0),
 		inputTokens: ledger.reduce((a, c) => a + c.inputTokens, 0),
+		largestPromptTokens: Math.max(0, ...ledger.map((c) => c.inputTokens)),
 		outputTokens: ledger.reduce((a, c) => a + c.outputTokens, 0),
 		modelMs: ledger.reduce((a, c) => a + c.ms, 0),
 	}
