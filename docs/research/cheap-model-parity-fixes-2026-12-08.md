@@ -56,7 +56,7 @@ Without Baka (the model writes every file itself), on the bench's catalog: gemma
 - **Tasks state every value.** They test choosing recipes and filling slots, not understanding a vague request. The real catalog has no slots except in one recipe that no task used.
 - **Only one local run per model and setting.** 27 or 30 runs each; the Wilson 95% interval for 27 of 27 is 88% to 100%.
 - **Raw results of the local runs stay on the machine that made them** (`~/baka-bench` on the Mac mini); the repository holds the tables above.
-- **A local model's time is mostly the planning prompt.** The real catalog's prompt is about 8,800 tokens, which is why 12B needs 12 to 105 s a task there. Listing only the packs that match the intent would cut it; it is not built.
+- **A local model's time is mostly the planning prompt.** The real catalog's prompt is about 8,800 tokens, which is why 12B needs 12 to 105 s a task there. Listing only the packs that match the intent would cut it; that has been built since (`narrowCatalog`, see the last section).
 
 ## Rerun it
 

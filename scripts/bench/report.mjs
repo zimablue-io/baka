@@ -74,7 +74,10 @@ export function renderTables(doc) {
 					secs(mean(rs.map((r) => r.modelMs))),
 					mean(rs.map((r) => r.calls)).toFixed(1),
 					Math.round(mean(rs.map((r) => r.inputTokens))),
-					Math.max(0, ...rs.map((r) => r.largestPromptTokens)),
+					// A results file from before the bench recorded it has no prompt size to show.
+					rs.every((r) => r.largestPromptTokens !== undefined)
+						? Math.max(0, ...rs.map((r) => r.largestPromptTokens))
+						: "n/a",
 				]
 			}),
 		),
