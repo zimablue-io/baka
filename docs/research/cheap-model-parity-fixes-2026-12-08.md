@@ -52,11 +52,11 @@ Without Baka (the model writes every file itself), on the bench's catalog: gemma
 
 - **The three 12B failures in the schema-in-the-prompt run were not rerun.** They were slot text over its cap after two repairs (3 runs, 536 characters against 400), a dropped period (3) and the type-as-key param (3). The last two are fixed since; the slot overshoot is not: a model that gets no help from constrained decoding can still stay over its cap. Servers that enforce `maxLength` while decoding (llama.cpp with `response_format`) did not show it.
 - **Two intents were reworded after seeing results.** `ts-library` and `api-and-route` on the real catalog ended a value with the sentence's period or ran two ideas into one, and haiku's 5 misses there were that wording, not the model; after rewording, the 8 other tasks had 24 of 24 gold trees and the 2 reworded ones 6 of 6. The final run of all 10 tasks is the 30 of 30 above.
-- **The real catalog was ported first.** The catalog (`baka-modules`) is written in the format Baka had before its module-to-pack rename on 10 October (`ModuleManifest`, `actions`, `baka-sdk`); no current build reads it. A copy was converted mechanically (134 files edited, 20 renamed), 13 of 13 packs then validated and 19 of the 21 recipes tried ran, and the original was not touched. The ten tasks and the converted copy are not in this repository, because the catalog is unpublished. The port's remaining work is its 42 test files (20 use old names) and a few judgement calls; the estimate is half a day, not measured.
+- **The real catalog was ported first.** The catalog (`baka-modules`) is written in the format Baka had before its module-to-pack rename on 10 October (`ModuleManifest`, `actions`, `baka-sdk`); no current build reads it. A copy was converted mechanically (134 files edited, 20 renamed), 13 of 13 packs then validated and 19 of the 21 recipes tried ran, and the original was not touched. The converted copy and the ten tasks are not in this repository, because the catalog is unpublished; both are committed in the catalog's own repository (see the last section). The port's remaining work is its 42 test files (20 use old names) and a few judgement calls; the estimate is half a day, not measured.
 - **Tasks state every value.** They test choosing recipes and filling slots, not understanding a vague request. The real catalog has no slots except in one recipe that no task used.
 - **Only one local run per model and setting.** 27 or 30 runs each; the Wilson 95% interval for 27 of 27 is 88% to 100%.
 - **Raw results of the local runs stay on the machine that made them** (`~/baka-bench` on the Mac mini); the repository holds the tables above.
-- **A local model's time is mostly the planning prompt.** The real catalog's prompt is about 8,800 tokens, which is why 12B needs 12 to 105 s a task there. Listing only the packs that match the intent would cut it; it is not built.
+- **A local model's time is mostly the planning prompt.** The real catalog's prompt is about 8,800 tokens, which is why 12B needs 12 to 105 s a task there. Listing only the packs that match the intent would cut it; that has been built since (`narrowCatalog`, see the last section).
 
 ## Rerun it
 
@@ -84,3 +84,26 @@ Measured on the ported `baka-modules` catalog (13 packs, 29 recipes, 10 tasks, 3
 `ts-library` chose `agents-scaffold/scaffold` in 3 of 3 trials before and `ts-package/scaffold` in 3 of 3 after; `two-node-libs` went from 0 of 3 exact plans to 3 of 3 (one apply had failed). The extra call is one short question on each step with a shared id, so a task that was already right (`react-lib`) goes from 1 call to 2; the average fell because the runs that picked the wrong `scaffold` took more calls: `ts-library` took 9 calls a task before and 2 after, `two-node-libs` 8.3 and 3.0 (measured; the extra time after is 3.2 s a task, from one run per arm and not tested for noise).
 
 What it does not show: the 3 "plans exactly right" lost are `package-and-script`, whose trees equal gold; the model wrote default-valued params (`kind: "library"`, `dir: "packages"`) that the strict plan comparison counts as a mismatch (it was 3 of 3 exact before). Whether the added prompt sentence causes that is not tested. The `ts-library` intent in this task file is the reworded one. One run per setting. This "before" arm (24 of 30 trees) is lower than the earlier real-catalog row above (27 of 30 trees): the catalog is the ported copy, not the first mechanical conversion, and the gap is the size of the run-to-run noise at 30 runs, as large as the plans-exactly-right gain here. The fix was written for the `scaffold` misplan before this run; the only measure that clearly moved is trees equal to gold (24 to 30), and that rests on `ts-library` and `two-node-libs`.
+
+## The real catalog again, on current main (2026-12-27)
+
+The catalog narrowing and the thinking switch (#15, #16) came after the run above, so `gemma-4-E4B` was run again on the ported catalog: 10 tasks, 3 trials, constrained decoding, llama.cpp on the Mac mini, Baka at `bdc7c09`.
+
+| measure | result |
+|---|---|
+| trees equal to gold | 30 of 30 |
+| plans exactly right | 27 of 30 |
+| asked-for content present, apply finished | 30 of 30, 30 of 30 |
+| average time a task | 11.9 s (9.4 s in the model) |
+| average prompt tokens a task, all calls | 3,879 |
+| largest single prompt | 3,273 tokens (the whole catalog was about 8,800) |
+
+The 3 inexact plans are all `package-and-script`: the model writes `kind: "library"`, which is the default, so the tree is the same. One run of 30, on one machine.
+
+The ten tasks are `bench/tasks.mjs` in the catalog repository (branch `port-to-packs`), beside the ported packs. Rerun from a Baka checkout:
+
+```
+pnpm bench:parity --endpoint http://127.0.0.1:8081/v1 --models gemma-4-e4b --arms baka --trials 3 --concurrency 1 \
+  --tasks-file <catalog checkout>/bench/tasks.mjs --out e4b.json
+pnpm bench:report e4b.json
+```
