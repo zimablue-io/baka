@@ -246,9 +246,9 @@ export async function planTemplates(opts: PlanTemplatesOptions): Promise<Templat
 	): { prompt: string; key: string } => {
 		let prompt: string
 		try {
-			const text = renderSlotContext(template.body, slot.id, context)
+			const { text, hint } = renderSlotContext(template.body, slot.id, context)
 			const file = text === null ? null : { path: outputPath(template, context), text }
-			prompt = slotPrompt(slot, renderTemplate(slot.hint, context, {}), opts.params, file)
+			prompt = slotPrompt(slot, hint, opts.params, file)
 		} catch (err) {
 			if (err instanceof SlotTemplateError) throw new RecipeError("template-invalid", err.message)
 			throw err

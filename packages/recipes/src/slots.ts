@@ -296,18 +296,39 @@ export const SLOT_MARKER = "<<<FILL>>>"
 const CONTEXT_BEFORE = 6000
 const CONTEXT_AFTER = 2000
 
+/** Fence a slot's own hint while the file around it renders, so the hint sees the values the slot's place sees. */
+const HINT_OPEN = "\uE002"
+const HINT_CLOSE = "\uE003"
+const FENCED_HINT = /\uE002([\s\S]*?)\uE003/g
+
+interface SlotContext {
+	/** The rendered file around the slot, or null when the slot does not appear in it (an `{{#if}}` that does not hold). */
+	text: string | null
+	/** The hint with its `{{param}}`s filled in; as written when the slot renders nowhere or differently in each place. */
+	hint: string
+}
+
 /**
  * The file a slot sits in, rendered as the run would render it, with `SLOT_MARKER` where this slot's value goes
- * and a short tag where another slot's goes. A long file is cut to whole lines around the marker. Null when the
- * slot does not appear in the rendered file (it sits under an `{{#if}}` that does not hold).
+ * and a short tag where another slot's goes. A long file is cut to whole lines around the first marker.
  */
-export function renderSlotContext(body: string, slotId: string, context: Record<string, unknown>): string | null {
-	const fills = Object.fromEntries(
-		parseSlots(body, "<render>").map((s) => [s.id, s.id === slotId ? SLOT_MARKER : `<<<slot ${s.id}>>>`]),
+export function renderSlotContext(body: string, slotId: string, context: Record<string, unknown>): SlotContext {
+	let written = ""
+	const fenced = protectLiteralBraces(body, "<render>").replace(
+		SLOT_BLOCK,
+		(_all, id: string, _options, hint: string) => {
+			if (id !== slotId) return `<<<slot ${id.replaceAll("{{", LITERAL_BRACES)}>>>`
+			written = hint.trim()
+			return `${HINT_OPEN}${written}${HINT_CLOSE}`
+		},
 	)
-	const rendered = renderTemplate(body, context, fills)
+	const output = restoreLiteralBraces(templateEnvironment().compile(fenced, COMPILE_OPTIONS)(context))
+	const hints = new Set([...output.matchAll(FENCED_HINT)].map((m) => m[1] as string))
+	const [only] = hints
+	const hint = hints.size === 1 && only !== undefined ? only : restoreLiteralBraces(written)
+	const rendered = output.replace(FENCED_HINT, SLOT_MARKER)
 	const at = rendered.indexOf(SLOT_MARKER)
-	if (at < 0) return null
+	if (at < 0) return { text: null, hint }
 	let start = Math.max(0, at - CONTEXT_BEFORE)
 	if (start > 0) {
 		const lineStart = rendered.indexOf("\n", start) + 1
@@ -319,7 +340,8 @@ export function renderSlotContext(body: string, slotId: string, context: Record<
 		const lineEnd = rendered.lastIndexOf("\n", end)
 		if (lineEnd >= after) end = lineEnd
 	}
-	return `${start > 0 ? "...\n" : ""}${rendered.slice(start, end)}${end < rendered.length ? "\n..." : ""}`
+	const text = `${start > 0 ? "...\n" : ""}${rendered.slice(start, end)}${end < rendered.length ? "\n..." : ""}`
+	return { text, hint }
 }
 
 /**
