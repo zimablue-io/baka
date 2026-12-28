@@ -237,6 +237,21 @@ export function slotResponseSchema(slot: SlotDecl): z.ZodType<{ value: unknown }
 	}
 }
 
+function isBlankFill(value: unknown): boolean {
+	if (typeof value === "string") return value.trim() === ""
+	if (Array.isArray(value)) return value.length === 0 || value.some(isBlankFill)
+	if (value !== null && typeof value === "object") return Object.keys(value).length === 0
+	return value === undefined || value === null
+}
+
+/** What a model's reply must satisfy: the slot's schema, and something in it. An empty reply is asked for again, never cached. */
+export function slotReplySchema(slot: SlotDecl): z.ZodType<{ value: unknown }> {
+	return slotResponseSchema(slot).refine((reply) => !isBlankFill(reply.value), {
+		message: "must not be empty or only spaces",
+		path: ["value"],
+	})
+}
+
 export function formatSlotValue(slot: SlotDecl, value: unknown): string {
 	if (slot.kind === "list" && Array.isArray(value)) {
 		return value.map((item) => `- ${item}`).join("\n")
@@ -273,6 +288,38 @@ export function renderTemplate(
 		return formatSlotValue(decl, fills[id]).replaceAll("{{", LITERAL_BRACES)
 	})
 	return restoreLiteralBraces(templateEnvironment().compile(replaced, COMPILE_OPTIONS)(context))
+}
+
+/** Stands where the slot's value goes in the copy of the file a model is shown. */
+export const SLOT_MARKER = "<<<FILL>>>"
+/** How many characters of the rendered file a model is shown before and after the marker. */
+const CONTEXT_BEFORE = 6000
+const CONTEXT_AFTER = 2000
+
+/**
+ * The file a slot sits in, rendered as the run would render it, with `SLOT_MARKER` where this slot's value goes
+ * and a short tag where another slot's goes. A long file is cut to whole lines around the marker. Null when the
+ * slot does not appear in the rendered file (it sits under an `{{#if}}` that does not hold).
+ */
+export function renderSlotContext(body: string, slotId: string, context: Record<string, unknown>): string | null {
+	const fills = Object.fromEntries(
+		parseSlots(body, "<render>").map((s) => [s.id, s.id === slotId ? SLOT_MARKER : `<<<slot ${s.id}>>>`]),
+	)
+	const rendered = renderTemplate(body, context, fills)
+	const at = rendered.indexOf(SLOT_MARKER)
+	if (at < 0) return null
+	let start = Math.max(0, at - CONTEXT_BEFORE)
+	if (start > 0) {
+		const lineStart = rendered.indexOf("\n", start) + 1
+		if (lineStart > 0 && lineStart <= at) start = lineStart
+	}
+	const after = at + SLOT_MARKER.length
+	let end = Math.min(rendered.length, after + CONTEXT_AFTER)
+	if (end < rendered.length) {
+		const lineEnd = rendered.lastIndexOf("\n", end)
+		if (lineEnd >= after) end = lineEnd
+	}
+	return `${start > 0 ? "...\n" : ""}${rendered.slice(start, end)}${end < rendered.length ? "\n..." : ""}`
 }
 
 /**
@@ -431,8 +478,11 @@ export function slotCacheKey(input: {
 	slotId: string
 	paramsHash: string
 	model: string
+	/** What the model was asked, so a fill is reused only for the same question. A pinned (`manual`) fill has none. */
+	prompt?: string
 }): string {
-	return hashBytes(`${input.templateHash}\0${input.slotId}\0${input.paramsHash}\0${input.model}`)
+	const asked = input.prompt === undefined ? "" : `\0${hashBytes(input.prompt)}`
+	return hashBytes(`${input.templateHash}\0${input.slotId}\0${input.paramsHash}\0${input.model}${asked}`)
 }
 
 /**

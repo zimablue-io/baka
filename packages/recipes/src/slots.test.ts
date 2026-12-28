@@ -6,6 +6,7 @@ import {
 	hashBytes,
 	interpolatePath,
 	parseSlots,
+	renderSlotContext,
 	renderTemplate,
 	SlotTemplateError,
 	slotCacheKey,
@@ -105,5 +106,21 @@ describe("slotCacheKey", () => {
 describe("formatSlotValue", () => {
 	it("stringifies json fills", () => {
 		expect(formatSlotValue({ id: "c", kind: "json", hint: "", file: "x" }, { a: 1 })).toContain('"a"')
+	})
+})
+
+describe("renderSlotContext", () => {
+	it("cuts a long file to whole lines around the slot", () => {
+		const lines = Array.from({ length: 2000 }, (_, i) => `line ${i}`)
+		lines.splice(1000, 0, '{{#slot "s" kind="prose"}}h{{/slot}}')
+		const text = renderSlotContext(lines.join("\n"), "s", {}) ?? ""
+		expect(text.startsWith("...\nline ")).toBe(true)
+		expect(text.endsWith("\n...")).toBe(true)
+		expect(text).toContain("line 999\n<<<FILL>>>\nline 1000\n")
+		expect(text.length).toBeLessThan(8100)
+	})
+
+	it("is null when the slot is under a condition that does not hold", () => {
+		expect(renderSlotContext('{{#if on}}{{#slot "s" kind="prose"}}h{{/slot}}{{/if}}', "s", {})).toBeNull()
 	})
 })

@@ -153,7 +153,8 @@ describe("OpenAICompatibleProvider", () => {
 			response_format?: { json_schema?: { schema?: { properties?: { value?: { maxLength?: number } } } } }
 		}
 		expect(body.chat_template_kwargs).toEqual({ enable_thinking: false })
-		expect(body.response_format?.json_schema?.schema?.properties?.value?.maxLength).toBe(40)
+		// One character of room over the cap of 40, so a reply the server cut is recognisable.
+		expect(body.response_format?.json_schema?.schema?.properties?.value?.maxLength).toBe(41)
 	})
 
 	it("retries empty content with thinking disabled", async () => {
@@ -270,5 +271,81 @@ describe("OpenAICompatibleProvider against a strict endpoint", () => {
 			p.chat({ model: "", messages: [{ role: "user", content: "hi" }], responseSchema: z.object({ ok: z.boolean() }) }),
 		).rejects.toThrow(/400/)
 		expect(fetch).toHaveBeenCalledOnce()
+	})
+})
+
+/** A stand-in model server: `reply` answers each request from the body it was sent. */
+async function standIn(
+	reply: (body: Record<string, unknown>, call: number) => { content: string; finish_reason: string },
+): Promise<{ server: Server; url: string; bodies: Array<Record<string, unknown>> }> {
+	const bodies: Array<Record<string, unknown>> = []
+	const server = createServer((req, res) => {
+		let raw = ""
+		req.on("data", (c) => {
+			raw += c
+		})
+		req.on("end", () => {
+			const body = JSON.parse(raw) as Record<string, unknown>
+			bodies.push(body)
+			const { content, finish_reason } = reply(body, bodies.length)
+			res.setHeader("Content-Type", "application/json")
+			res.end(JSON.stringify({ choices: [{ message: { content }, finish_reason }], usage: {} }))
+		})
+	})
+	await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve))
+	return { server, url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, bodies }
+}
+
+describe("OpenAICompatibleProvider and cut-off replies", () => {
+	const answer = JSON.stringify({ value: "whole" })
+	const ask = (url: string, schema: z.ZodType = z.object({ value: z.string() })) =>
+		new OpenAICompatibleProvider({ ...baseConfig, baseUrl: url }).chat<{ value: string }>({
+			model: "",
+			messages: [{ role: "user", content: "hi" }],
+			responseSchema: schema,
+			maxTokens: 100,
+		})
+
+	it("asks again with twice the budget when the reply ran out of max_tokens, even if it parses", async () => {
+		const { server, url, bodies } = await standIn((_body, call) =>
+			call === 1
+				? { content: JSON.stringify({ value: "half" }), finish_reason: "length" }
+				: { content: answer, finish_reason: "stop" },
+		)
+		try {
+			expect((await ask(url)).content).toEqual({ value: "whole" })
+			expect(bodies.map((b) => b.max_tokens)).toEqual([100, 200])
+		} finally {
+			server.close()
+		}
+	})
+
+	it("fails, returning nothing, when every reply is cut off", async () => {
+		const { server, url, bodies } = await standIn(() => ({ content: answer, finish_reason: "length" }))
+		try {
+			await expect(ask(url)).rejects.toThrow(/cut off at max_tokens=400/)
+			expect(bodies.map((b) => b.max_tokens)).toEqual([100, 200, 400])
+		} finally {
+			server.close()
+		}
+	})
+
+	it("never returns a string the server cut at the schema's maxLength", async () => {
+		// What a grammar-constrained server does with a model that wants to write more than the cap.
+		const { server, url, bodies } = await standIn((body) => {
+			const format = body.response_format as {
+				json_schema: { schema: { properties: { value: { maxLength: number } } } }
+			}
+			const cut = "x".repeat(200).slice(0, format.json_schema.schema.properties.value.maxLength)
+			return { content: JSON.stringify({ value: cut }), finish_reason: "stop" }
+		})
+		try {
+			await expect(ask(url, z.object({ value: z.string().max(20) }))).rejects.toThrow(
+				/is 21 characters; the limit is 20/,
+			)
+			expect(bodies).toHaveLength(3)
+		} finally {
+			server.close()
+		}
 	})
 })

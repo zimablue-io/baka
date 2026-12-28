@@ -21,17 +21,19 @@ import {
 	hashBytes,
 	interpolatePath,
 	parseRecipeTemplates,
+	renderSlotContext,
 	renderTemplate,
+	SLOT_MARKER,
 	SlotTemplateError,
 	slotCacheKey,
 	slotRecordKey,
+	slotReplySchema,
 	slotResponseSchema,
 	slotTemplateKey,
 } from "./slots.js"
 import { compareUtf8 } from "./tree-hash.js"
 
-const SLOT_SYSTEM =
-	"Fill one named slot. Return JSON only matching the schema. Do not invent document structure. Do not add headings the hint did not ask for."
+const SLOT_SYSTEM = `Fill one named slot. Return JSON only matching the schema. When the file is shown, your value replaces ${SLOT_MARKER} in it: write only what belongs there, do not repeat the lines around it, and use the names it declares. Do not invent document structure. Do not add headings the hint did not ask for.`
 
 /** The slot's cap in words with its unit, since a bare `max: 400` leaves a small model guessing what is counted. */
 function slotLimitLine(slot: SlotDecl): string {
@@ -41,30 +43,41 @@ function slotLimitLine(slot: SlotDecl): string {
 	return `limit: at most ${slot.max} characters, spaces included (a longer value is rejected); aim for about ${target}`
 }
 
-export async function fillSlot(
+/** The file a slot's value goes into, as the model is shown it. */
+interface SlotFile {
+	/** Output path in the project. */
+	path: string
+	/** The rendered file around the slot, with `SLOT_MARKER` where the value goes. */
+	text: string
+}
+
+/** What a model is asked for one slot: the slot, its hint, the params, and the file around it. */
+export function slotPrompt(
 	slot: SlotDecl,
+	hint: string,
 	params: Record<string, unknown>,
-	provider: LLMProvider,
-	model: string,
-): Promise<unknown> {
-	const schema = slotResponseSchema(slot)
+	file: SlotFile | null,
+): string {
+	return [
+		`id: ${slot.id}`,
+		`kind: ${slot.kind}`,
+		slotLimitLine(slot),
+		slot.item ? `item: ${slot.item}` : "",
+		`params: ${canonicalJson(params)}`,
+		file ? `file: ${file.path}\n--- start of file ---\n${file.text}\n--- end of file ---` : "",
+		`hint: ${hint || "(none)"}`,
+	]
+		.filter(Boolean)
+		.join("\n")
+}
+
+export async function fillSlot(slot: SlotDecl, prompt: string, provider: LLMProvider, model: string): Promise<unknown> {
+	const schema = slotReplySchema(slot)
 	const request: LLMRequest = {
 		model,
 		messages: [
 			{ role: "system", content: SLOT_SYSTEM },
-			{
-				role: "user",
-				content: [
-					`id: ${slot.id}`,
-					`kind: ${slot.kind}`,
-					slotLimitLine(slot),
-					slot.item ? `item: ${slot.item}` : "",
-					`hint: ${slot.hint || "(none)"}`,
-					`params: ${canonicalJson(params)}`,
-				]
-					.filter(Boolean)
-					.join("\n"),
-			},
+			{ role: "user", content: prompt },
 		],
 		responseSchema: schema as z.ZodType<unknown>,
 		temperature: 0,
@@ -225,6 +238,24 @@ export async function planTemplates(opts: PlanTemplatesOptions): Promise<Templat
 		}
 	}
 
+	/** The prompt a model would get for a slot, and the cache key of its answer. */
+	const modelQuestion = (
+		slot: SlotDecl,
+		template: (typeof files)[number],
+		hashes: { templateHash: string; paramsHash: string },
+	): { prompt: string; key: string } => {
+		let prompt: string
+		try {
+			const text = renderSlotContext(template.body, slot.id, context)
+			const file = text === null ? null : { path: outputPath(template, context), text }
+			prompt = slotPrompt(slot, renderTemplate(slot.hint, context, {}), opts.params, file)
+		} catch (err) {
+			if (err instanceof SlotTemplateError) throw new RecipeError("template-invalid", err.message)
+			throw err
+		}
+		return { prompt, key: slotCacheKey({ ...hashes, slotId: slot.id, model: opts.model, prompt }) }
+	}
+
 	for (const slot of slots) {
 		const template = files.find((f) => f.rel === slot.file)
 		if (!template) {
@@ -233,7 +264,6 @@ export async function planTemplates(opts: PlanTemplatesOptions): Promise<Templat
 		const templateHash = hashBytes(template.source)
 		const recordKey = slotRecordKey({ templateHash, slotId: slot.id, paramsHash })
 		const templateKey = slotTemplateKey({ templateHash, slotId: slot.id })
-		const key = slotCacheKey({ templateHash, slotId: slot.id, paramsHash, model: opts.model })
 		const manualKey = slotCacheKey({ templateHash, slotId: slot.id, paramsHash, model: "manual" })
 
 		if (opts.slotMode === "replay") {
@@ -262,6 +292,7 @@ export async function planTemplates(opts: PlanTemplatesOptions): Promise<Templat
 			continue
 		}
 
+		const { prompt, key } = modelQuestion(slot, template, { templateHash, paramsHash })
 		const hit = opts.slotMode === "live" ? (opts.store.read(key) ?? opts.store.read(manualKey)) : null
 		if (hit) {
 			fills[slot.id] = hit.value
@@ -278,7 +309,7 @@ export async function planTemplates(opts: PlanTemplatesOptions): Promise<Templat
 			open.push({ ...slot, templateKey })
 			continue
 		}
-		const value = await fillSlot(slot, opts.params, opts.provider, opts.model)
+		const value = await fillSlot(slot, prompt, opts.provider, opts.model)
 		fills[slot.id] = value
 		if (opts.persist) {
 			opts.store.write({

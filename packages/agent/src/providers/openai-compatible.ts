@@ -71,25 +71,9 @@ export class OpenAICompatibleProvider implements LLMProvider {
 			}
 		}
 
-		const response = await this.post(url, body, request)
-		let text: unknown = response.choices?.[0]?.message?.content
-		// Gemma 4 (and similar) can spend the whole budget on
-		// `reasoning_content` and leave `content` empty. One retry
-		// with thinking off is enough to get JSON.
-		if (typeof text !== "string" || text.trim() === "") {
-			const retryBody: Record<string, unknown> = {
-				...body,
-				max_tokens: Math.max(Number(body.max_tokens) || 0, 1024),
-				chat_template_kwargs: { enable_thinking: false },
-			}
-			const retried = await this.post(url, retryBody, request)
-			text = retried.choices?.[0]?.message?.content
-			if (typeof text !== "string" || text.trim() === "") {
-				throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, "openai-compatible: empty or non-string content in response")
-			}
-		}
+		const first = await this.ask(url, body, request)
 
-		let answer: string = text
+		let answer = first.text
 		// Parse and validate. A response that fails is sent back with what exactly was wrong, up to MAX_REPAIRS times.
 		for (let repairs = 0; ; repairs++) {
 			let problem: string
@@ -97,7 +81,7 @@ export class OpenAICompatibleProvider implements LLMProvider {
 				const parsed: unknown = JSON.parse(answer)
 				const validation = schema.safeParse(parsed)
 				if (validation.success) {
-					return { content: validation.data as T, usage: toUsage(response.usage), raw: response }
+					return { content: validation.data as T, usage: toUsage(first.response.usage), raw: first.response }
 				}
 				problem = describeSchemaFailure(validation.error, parsed)
 			} catch (err) {
@@ -110,7 +94,59 @@ export class OpenAICompatibleProvider implements LLMProvider {
 					`openai-compatible: response did not match schema after ${MAX_REPAIRS} repair attempts: ${problem}`,
 				)
 			}
-			answer = await tryRepair((b) => this.post(url, b, request), body, request, answer, problem)
+			const messages = repairMessages(request, answer, problem).map(toWireMessage)
+			answer = (await this.ask(url, { ...body, messages }, request)).text
+		}
+	}
+
+	/**
+	 * One whole answer, or an error: an empty or cut-off reply is never returned.
+	 *
+	 * Gemma 4 (and similar) can spend the whole budget on `reasoning_content` and leave `content` empty, so an empty
+	 * reply is asked for once more with thinking off. A reply that ran out of `max_tokens` is asked for again with
+	 * twice the budget, up to MAX_REGROWS times, even when what arrived happens to parse.
+	 */
+	private async ask(
+		url: string,
+		body: Record<string, unknown>,
+		request: LLMRequest,
+	): Promise<{ text: string; response: WireResponse }> {
+		let sent = body
+		let retriedEmpty = false
+		let regrows = 0
+		for (;;) {
+			const response = await this.post(url, sent, request)
+			const choice = response.choices?.[0]
+			const text = choice?.message?.content
+			const finish = choice?.finish_reason
+			const empty = typeof text !== "string" || text.trim() === ""
+			if (empty && !retriedEmpty) {
+				retriedEmpty = true
+				sent = {
+					...sent,
+					max_tokens: Math.max(Number(sent.max_tokens) || 0, 1024),
+					chat_template_kwargs: { enable_thinking: false },
+				}
+				continue
+			}
+			if (finish === "length") {
+				if (regrows === MAX_REGROWS) {
+					throw makeError(
+						BAKA_EXIT_CODE.UNAVAILABLE,
+						`openai-compatible: the reply was cut off at max_tokens=${String(sent.max_tokens)}`,
+					)
+				}
+				regrows++
+				sent = { ...sent, max_tokens: (Number(sent.max_tokens) || 1024) * 2 }
+				continue
+			}
+			if (finish === "content_filter") {
+				throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, "openai-compatible: the server's content filter cut the reply")
+			}
+			if (typeof text !== "string" || empty) {
+				throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, "openai-compatible: empty or non-string content in response")
+			}
+			return { text, response }
 		}
 	}
 
@@ -135,13 +171,15 @@ export class OpenAICompatibleProvider implements LLMProvider {
 
 /** How many times a response that fails the schema is sent back to the model with the failure spelled out. */
 const MAX_REPAIRS = 2
+/** How many times a reply that ran out of `max_tokens` is asked for again with twice the budget. */
+const MAX_REGROWS = 2
 
 // ---------------------------------------------------------------------------
 // HTTP
 // ---------------------------------------------------------------------------
 
 interface WireResponse {
-	choices?: Array<{ message?: { content?: unknown } }>
+	choices?: Array<{ message?: { content?: unknown }; finish_reason?: string | null }>
 	usage?: { prompt_tokens?: number; completion_tokens?: number }
 }
 
@@ -188,14 +226,8 @@ async function fetchWithTimeout(
 	}
 }
 
-async function tryRepair(
-	send: (body: Record<string, unknown>) => Promise<WireResponse>,
-	body: Record<string, unknown>,
-	request: LLMRequest,
-	previousText: string,
-	problem: string,
-): Promise<string> {
-	const repairMessages: LLMMessage[] = [
+function repairMessages(request: LLMRequest, previousText: string, problem: string): LLMMessage[] {
+	return [
 		...request.messages,
 		{ role: "assistant", content: previousText },
 		{
@@ -205,12 +237,6 @@ async function tryRepair(
 				`Respond with a single valid JSON object that satisfies the schema. No prose, no markdown fences.`,
 		},
 	]
-	const res = await send({ ...body, messages: repairMessages.map(toWireMessage) })
-	const text = res.choices?.[0]?.message?.content
-	if (typeof text !== "string" || text.trim() === "") {
-		throw makeError(BAKA_EXIT_CODE.UNAVAILABLE, "openai-compatible: repair attempt returned empty content")
-	}
-	return text
 }
 
 /**
@@ -285,6 +311,10 @@ function toJsonSchema(schema: z.ZodType): Record<string, unknown> {
 		// them off `schema._def.checks`, which is Zod 3 internals that Zod 4 no longer keeps in that shape.
 		const out = z.toJSONSchema(schema, { target: "draft-07", io: "input" }) as Record<string, unknown>
 		delete out.$schema
+		// A server that enforces the schema as a grammar (llama.cpp) closes the string at `maxLength`, so a reply that
+		// was cut would pass for a finished one. With one character of room, a cut reply arrives too long, fails the
+		// check here and is asked for again.
+		if (typeof out.maxLength === "number") out.maxLength += 1
 		return out
 	}
 	if (schema instanceof z.ZodNumber) return { type: "number" }
