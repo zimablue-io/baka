@@ -532,7 +532,7 @@ Nothing else HTML- or JSON-escapes a value; interpolation is raw text.
 
 ### Pack data
 
-Files `data/<name>.json` directly under the pack root are parsed and exposed read-only as `data.<name>`: `data/versions.json` is `{{data.versions.pnpm}}` in a template (and in `when` and output paths) and `ctx.data.versions.pnpm` in a `recipe.ts`. The object is deeply frozen. One copy of shared pins therefore lives in the pack, not duplicated into `_shared/` with a drift test. Other files and subdirectories of `data/` are ignored; a file that is not valid JSON, or whose name does not match `[A-Za-z0-9][A-Za-z0-9_-]*`, makes the pack invalid (`pack-invalid`). The files are part of the pack's content hash, so the pin in `baka.lock.json` covers them. `data` is a reserved param name. Data is not shown to the slot model (slot fills depend on the params only).
+Files `data/<name>.json` directly under the pack root are parsed and exposed read-only as `data.<name>`: `data/versions.json` is `{{data.versions.pnpm}}` in a template (and in `when` and output paths) and `ctx.data.versions.pnpm` in a `recipe.ts`. The object is deeply frozen. One copy of shared pins therefore lives in the pack, not duplicated into `_shared/` with a drift test. Other files and subdirectories of `data/` are ignored; a file that is not valid JSON, or whose name does not match `[A-Za-z0-9][A-Za-z0-9_-]*`, makes the pack invalid (`pack-invalid`). The files are part of the pack's content hash, so the pin in `baka.lock.json` covers them. `data` is a reserved param name. A slot's model sees a data value only where the file around the slot, or its hint, renders it (see "What the model is shown").
 
 ## Path containment
 
@@ -564,6 +564,12 @@ Every slot a run fills comes back as data in `slots`, whichever way it was fille
 - `match` is optional and says what `key` covers: `params` (the default; every key a run reports) or `template` (see "Shipping default slot fills" below).
 - `model` is the model that produced the value (`manual` for a fill pinned with `baka fill`).
 - `source` is `llm` (the model was called this run), `cache` (read from the slot cache), or `replay` (taken from a supplied record).
+
+### What the model is shown
+
+For each slot it has to ask a model about, a run sends the slot's `id`, `kind`, cap and hint (with `{{param}}` filled in, as in the file), the recipe params, the output path, and the file the slot sits in, rendered as the run would write it, with `<<<FILL>>>` where the value goes and `<<<slot id>>>` in place of every other slot. A slot in a function body therefore arrives with the signature and the imports around it, so write them in the template and keep the hint about what the code must do. A file is cut to whole lines around the marker when it has more than 6000 characters before the slot or 2000 after it. Other files of the recipe, and files already in the project, are not sent.
+
+A reply is used only when it is whole and has something in it. The request is repeated with twice the `max_tokens`, up to twice, when the server says it ran out (`finish_reason: "length"`), and once with thinking off when the server answers with no content at all. A reply whose value is empty, only spaces, an empty list or object, or does not fit the slot's kind and `max` is sent back for up to two more tries. When those run out the run fails, writing and caching nothing. For a string cap the server is told one character more than `max`, so a server that enforces the schema while generating cannot pass off a cut string as a finished one.
 
 The caller chooses how slots are obtained with `slots: { mode, records? }` (`--slot-mode` and `--slot-records` on the CLI):
 
@@ -598,7 +604,7 @@ baka run hello/greet --name Ada --slot-records packs/hello/fixtures/greet.slots.
 
 When a replay holds both kinds for a slot, the record taken against exactly these params wins; a template-matched record is the fallback. Template-matched records are used by `replay` only (the on-disk cache stays params-keyed).
 
-The on-disk cache (`<project>/.baka/slots/<key>.json`, falling back to `$BAKA_HOME/slots` for the CLI and engine) stays the default store behind `live` and `record`. Its key still includes the model (`templateHash + slotId + paramsHash + model`), so two models never share a cached fill. Library callers can inject any `SlotStore`; `createMemorySlotStore()` keeps fills off the disk entirely.
+The on-disk cache (`<project>/.baka/slots/<key>.json`, falling back to `$BAKA_HOME/slots` for the CLI and engine) stays the default store behind `live` and `record`. Its key still includes the model and what the model was asked (`templateHash + slotId + paramsHash + model + prompt`), so two models never share a cached fill and a changed file around the slot is asked about again. A fill pinned with `baka fill` has no prompt and is keyed without one. Library callers can inject any `SlotStore`; `createMemorySlotStore()` keeps fills off the disk entirely.
 
 ## Param types and the catalog's JSON Schema
 

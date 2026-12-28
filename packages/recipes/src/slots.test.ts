@@ -6,6 +6,7 @@ import {
 	hashBytes,
 	interpolatePath,
 	parseSlots,
+	renderSlotContext,
 	renderTemplate,
 	SlotTemplateError,
 	slotCacheKey,
@@ -105,5 +106,34 @@ describe("slotCacheKey", () => {
 describe("formatSlotValue", () => {
 	it("stringifies json fills", () => {
 		expect(formatSlotValue({ id: "c", kind: "json", hint: "", file: "x" }, { a: 1 })).toContain('"a"')
+	})
+})
+
+describe("renderSlotContext", () => {
+	it("cuts a long file to whole lines around the slot", () => {
+		const lines = Array.from({ length: 2000 }, (_, i) => `line ${i}`)
+		lines.splice(1000, 0, '{{#slot "s" kind="prose"}}h{{/slot}}')
+		const text = renderSlotContext(lines.join("\n"), "s", {}).text ?? ""
+		expect(text.startsWith("...\nline ")).toBe(true)
+		expect(text.endsWith("\n...")).toBe(true)
+		expect(text).toContain("line 999\n<<<FILL>>>\nline 1000\n")
+		expect(text.length).toBeLessThan(8100)
+	})
+
+	it("has no text when the slot is under a condition that does not hold", () => {
+		const body = '{{#if on}}{{#slot "s" kind="prose"}}Say {{name}}{{/slot}}{{/if}}'
+		expect(renderSlotContext(body, "s", {})).toEqual({ text: null, hint: "Say {{name}}" })
+	})
+
+	it("fills the hint from where the slot sits, and keeps it as written when that differs by place", () => {
+		const body = '{{#each fields}}{{name}}: {{#slot "d" kind="prose"}}Describe {{name}}{{/slot}}\n{{/each}}'
+		expect(renderSlotContext(body, "d", { fields: [{ name: "id" }] })).toEqual({
+			text: "id: <<<FILL>>>\n",
+			hint: "Describe id",
+		})
+		expect(renderSlotContext(body, "d", { fields: [{ name: "id" }, { name: "age" }] })).toEqual({
+			text: "id: <<<FILL>>>\nage: <<<FILL>>>\n",
+			hint: "Describe {{name}}",
+		})
 	})
 })

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { BAKA_DEFAULT_WORKER_MODEL, type LLMProvider, type LLMRequest, type SlotDecl } from "@baka/protocol"
 import { afterEach, describe, expect, it } from "vitest"
-import { applyPlan, fillSlot, planTemplates } from "./materialize.js"
+import { applyPlan, fillSlot, planTemplates, slotPrompt } from "./materialize.js"
 import { createDiskSlotStore, createMemorySlotStore, writeSlotCache } from "./slot-cache.js"
 import { canonicalJson, hashBytes, slotCacheKey } from "./slots.js"
 
@@ -33,11 +33,11 @@ function pin(dir: string, params: Record<string, unknown>, value: string): void 
 	const templateHash = hashBytes(NOTE)
 	const paramsHash = hashBytes(canonicalJson(params))
 	writeSlotCache(dir, {
-		key: slotCacheKey({ templateHash, slotId: "blurb", paramsHash, model: BAKA_DEFAULT_WORKER_MODEL }),
+		key: slotCacheKey({ templateHash, slotId: "blurb", paramsHash, model: "manual" }),
 		slotId: "blurb",
 		kind: "prose",
 		value,
-		model: BAKA_DEFAULT_WORKER_MODEL,
+		model: "manual",
 		templateHash,
 		paramsHash,
 	})
@@ -96,40 +96,80 @@ describe("planTemplates", () => {
 
 	it("does not write fresh fills to the store when persist is false", async () => {
 		const { dir, templates } = project()
-		const store = createMemorySlotStore()
-		const provider = {
-			name: "fake",
-			validateConfig: () => {},
-			chat: async <T>() => ({
-				content: { value: "Fresh." } as T,
-				usage: { promptTokens: 0, completionTokens: 0 },
-				raw: null,
-			}),
-		}
-		const plan = await planTemplates({
-			root: dir,
-			templatesDir: templates,
-			data: {},
-			params: { title: "Hi" },
-			provider,
-			model: "fake-model",
-			store,
-			persist: false,
-			slotMode: "live",
-			records: [],
-			onExisting: "skip",
-		})
+		const { plan, written } = await planWith(dir, templates, [{ value: "Fresh." }], false)
 		expect(plan.slots[0]).toMatchObject({ source: "llm", model: "fake-model", value: "Fresh." })
 		expect(existsSync(join(dir, ".baka"))).toBe(false)
-		const key = slotCacheKey({
-			templateHash: hashBytes(NOTE),
-			slotId: "blurb",
-			paramsHash: hashBytes(canonicalJson({ title: "Hi" })),
-			model: "fake-model",
+		expect(written).toEqual([])
+	})
+
+	it("asks the model with the rendered file around the slot and the params filled into the hint", async () => {
+		const { dir, templates } = project()
+		writeFileSync(
+			join(templates, "note.md.hbs"),
+			`export function {{name}}(input: string): string {\n\t{{#slot "body" kind="prose"}}Body of {{name}}.{{/slot}}\n}\n// {{#slot "after" kind="prose"}}a note{{/slot}}\n`,
+		)
+		const { prompts } = await planWith(dir, templates, [{ value: "return input" }, { value: "done" }], true, {
+			name: "slug",
 		})
-		expect(store.read(key)).toBeNull()
+		expect(prompts[0]).toContain(
+			"file: note.md\n--- start of file ---\nexport function slug(input: string): string {\n\t<<<FILL>>>\n}\n// <<<slot after>>>\n\n--- end of file ---",
+		)
+		expect(prompts[0]).toContain("hint: Body of slug.")
+		expect(prompts[1]).toContain("\t<<<slot body>>>\n}\n// <<<FILL>>>")
+	})
+
+	it("asks again, rather than reusing the cached fill, when what the model is shown changes", async () => {
+		const { dir, templates } = project()
+		writeFileSync(join(templates, "note.md.hbs"), `{{data.v}} {{#slot "blurb" kind="prose"}}one line{{/slot}}\n`)
+		const store = createMemorySlotStore()
+		const run = async (v: number) =>
+			(await planWith(dir, templates, [{ value: "Fill." }], true, {}, { v }, store)).plan.slots[0]?.source
+		expect(await run(1)).toBe("llm")
+		expect(await run(1)).toBe("cache")
+		expect(await run(2)).toBe("llm")
 	})
 })
+
+async function planWith(
+	dir: string,
+	templates: string,
+	replies: Array<{ value: unknown }>,
+	persist: boolean,
+	params: Record<string, unknown> = { title: "Hi" },
+	data: Record<string, unknown> = {},
+	inner = createMemorySlotStore(),
+) {
+	const prompts: string[] = []
+	const written: unknown[] = []
+	const provider: LLMProvider = {
+		name: "fake",
+		validateConfig: () => {},
+		chat: async <T>(request: LLMRequest) => {
+			prompts.push(request.messages.find((m) => m.role === "user")?.content ?? "")
+			return { content: replies.shift() as T, usage: { promptTokens: 0, completionTokens: 0 }, raw: null }
+		},
+	}
+	const plan = await planTemplates({
+		root: dir,
+		templatesDir: templates,
+		data,
+		params,
+		provider,
+		model: "fake-model",
+		store: {
+			read: inner.read,
+			write: (record) => {
+				written.push(record)
+				inner.write(record)
+			},
+		},
+		persist,
+		slotMode: "live",
+		records: [],
+		onExisting: "skip",
+	})
+	return { plan, prompts, written }
+}
 
 describe("applyPlan", () => {
 	it("writes the planned creates and reports what it created", async () => {
@@ -155,34 +195,43 @@ describe("applyPlan", () => {
 })
 
 describe("fillSlot", () => {
-	const ask = async (slot: SlotDecl): Promise<string> => {
-		let prompt = ""
-		const provider: LLMProvider = {
-			name: "fake",
-			chat: async <T>(request: LLMRequest) => {
-				prompt = request.messages.find((m) => m.role === "user")?.content ?? ""
-				const value = slot.kind === "list" ? ["a"] : slot.kind === "json" ? {} : "ok"
-				return { content: { value } as T, usage: { promptTokens: 0, completionTokens: 0 }, raw: null }
-			},
-			validateConfig: () => {},
-		}
-		await fillSlot(slot, {}, provider, "m")
-		return prompt
+	const ask = (slot: SlotDecl): string => {
+		return slotPrompt(slot, slot.hint, {}, null)
 	}
 	const slot = (kind: SlotDecl["kind"], max?: number): SlotDecl => ({ id: "s", kind, hint: "h", file: "f.hbs", max })
 
-	it("states a prose cap in characters with a target below it", async () => {
-		expect(await ask(slot("prose", 400))).toContain(
+	it("states a prose cap in characters with a target below it", () => {
+		expect(ask(slot("prose", 400))).toContain(
 			"limit: at most 400 characters, spaces included (a longer value is rejected); aim for about 320",
 		)
 	})
 
-	it("states a list cap in items", async () => {
-		expect(await ask(slot("list", 5))).toContain("limit: at most 5 items")
+	it("states a list cap in items", () => {
+		expect(ask(slot("list", 5))).toContain("limit: at most 5 items")
 	})
 
-	it("states no limit for a json slot, which the schema does not cap, or when there is none", async () => {
-		expect(await ask(slot("json", 10))).not.toContain("limit:")
-		expect(await ask(slot("prose"))).not.toContain("limit:")
+	it("refuses a reply with nothing in it", async () => {
+		const replies = [
+			{ kind: "prose" as const, value: "  \n" },
+			{ kind: "list" as const, value: [] },
+			{ kind: "json" as const, value: {} },
+		]
+		for (const { kind, value } of replies) {
+			const provider: LLMProvider = {
+				name: "fake",
+				validateConfig: () => {},
+				chat: async <T>() => ({
+					content: { value } as T,
+					usage: { promptTokens: 0, completionTokens: 0 },
+					raw: null,
+				}),
+			}
+			await expect(fillSlot(slot(kind), "p", provider, "m")).rejects.toMatchObject({ code: "slot-fill-invalid" })
+		}
+	})
+
+	it("states no limit for a json slot, which the schema does not cap, or when there is none", () => {
+		expect(ask(slot("json", 10))).not.toContain("limit:")
+		expect(ask(slot("prose"))).not.toContain("limit:")
 	})
 })
