@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // VENDORED. Generated from zimablue-io/moralo (scripts/docs-drift.mjs with packages/documents and packages/runner/src/docs-check.ts). Never edit this file: change it in moralo and run `pnpm vendor:docs-drift <this repository>` there.
-// body-sha256: aea12d6a28f6b30f34cf9806e12cc7baed7fd8c948c399ddc2fd146a28a63fb1
+// body-sha256: b5064cd886daaf773186d5a588eeb9a630fcfde1b7516c5a4fecdf278b2a3fac
 
 
 // scripts/docs-drift.mjs
@@ -97,10 +97,10 @@ var codeSpans = (content) => [...content.matchAll(CODE)].map((span) => span[1] ?
 
 // packages/documents/src/outline.ts
 var ATX = /^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$/;
-var FENCE = /^ {0,3}(`{3,}|~{3,})/;
+var FENCE = /^ {0,3}(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}(?=[^`]*$)|~{3,})/;
 var SETEXT = /^ {0,3}(=+|-+)[ \t]*$/;
 function plainTitle(title) {
-  return title.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*_~]/g, "").replace(/\s+/g, " ").trim();
+  return title.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*~]/g, "").replace(/(?<![\p{L}\p{N}])_+|_+(?![\p{L}\p{N}])/gu, "").replace(/\s+/g, " ").trim();
 }
 var slugOf = (title) => title.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s+/g, "-");
 var closesFence = (line, fence, closing) => closing.charAt(0) === fence.charAt(0) && closing.length >= fence.length && line.trim() === closing;
@@ -136,7 +136,8 @@ function outlineOf(text) {
     }
     const underline = SETEXT.exec(lines[index + 1] ?? "");
     if (underline && isParagraphLine(line)) {
-      found.push({ level: underline[1]?.startsWith("=") ? 1 : 2, title: plainTitle(line), line: index + 1 });
+      const level = underline[1]?.startsWith("=") ? 1 : 2;
+      found.push({ level, title: plainTitle(line), line: index + 1, underlined: true });
       index++;
     }
   }
@@ -156,18 +157,19 @@ function bodyRange(headings, at, lineCount) {
   const heading = headings[at];
   if (heading === void 0) return [0, 0];
   const next = headings.slice(at + 1).find((other) => other.level <= heading.level);
-  return [heading.line, next === void 0 ? lineCount : next.line - 1];
+  return [heading.line + (heading.underlined ? 1 : 0), next === void 0 ? lineCount : next.line - 1];
 }
 
 // packages/documents/src/flows.ts
 var PLANNED = /\s*\((?:planned|not built yet)\)\s*$/i;
 var SYMBOL = /`([^`]+)`/;
 function stepOfItem(item) {
+  if (/^(?:`{3,}(?=[^`]*$)|~{3,})/.test(item)) return null;
   const name = item.replace(PLANNED, "").replace(/`[^`]*`/g, "").replace(/\s+/g, " ").trim();
   if (idSlug(name) === "") return null;
   return { name, planned: PLANNED.test(item), symbol: SYMBOL.exec(item)?.[1] ?? null };
 }
-var FENCE2 = /^\s*(`{3,}|~{3,})/;
+var FENCE2 = /^\s*(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}(?=[^`]*$)|~{3,})/;
 var INDENTED = /^\s+\S/;
 var OWN_BLOCK = /^(?:#|>|\||(?:[-*_]\s*){3,}$)/;
 function belongsTo(step, line, after) {
@@ -177,6 +179,12 @@ function belongsTo(step, line, after) {
   return wraps && !OWN_BLOCK.test(line) && !LIST_ITEM.test(line) && !FENCE2.test(line);
 }
 var closes = (line, fence) => line.trim().startsWith(fence) && line.trim().replaceAll(fence.charAt(0), "") === "";
+var indentOf = (line) => line.length - line.trimStart().length;
+var fenceOn = (line, step) => {
+  const mark = FENCE2.exec(line)?.[1];
+  return mark === void 0 ? null : { mark, step };
+};
+var inFence = (line, fence) => fence !== null && (line.trim() === "" || indentOf(line) > fence.step);
 function flowParts(lines) {
   const steps = [];
   let gap = [];
@@ -184,10 +192,10 @@ function flowParts(lines) {
   let step = null;
   let fence = null;
   for (const [at, line] of lines.entries()) {
-    if (fence !== null) {
+    if (inFence(line, fence)) {
       ;
       (step ?? gap).push(line);
-      if (closes(line, fence)) fence = null;
+      if (closes(line, fence.mark)) fence = null;
       continue;
     }
     const item = LIST_ITEM.exec(line)?.[1];
@@ -196,11 +204,13 @@ function flowParts(lines) {
       gap = [];
       steps.push(step);
       gaps.push(gap);
+      fence = fenceOn(line, indentOf(line));
       continue;
     }
     if (step !== null && !belongsTo(step, line, lines.slice(at + 1))) step = null;
     (step ?? gap).push(line);
-    fence = FENCE2.exec(line)?.[1] ?? null;
+    const holder = step?.[0] ?? (LIST_ITEM.test(line) ? line : null);
+    fence = fenceOn(line, holder === null ? -1 : indentOf(holder));
   }
   return { steps, gaps };
 }
