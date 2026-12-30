@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // VENDORED. Generated from zimablue-io/moralo (scripts/docs-drift.mjs with packages/documents and packages/runner/src/docs-check.ts). Never edit this file: change it in moralo and run `pnpm vendor:docs-drift <this repository>` there.
-// body-sha256: 1c9e5c68deab5df1ff2c2d37f6622db1815241db289e13f8e679122957def8fe
+// body-sha256: c4ff1bcd6a40c97b1b3654114d7b41cc66e32cdb47027a7ec5f262f82d1b7090
 
 
 // scripts/docs-drift.mjs
@@ -148,50 +148,90 @@ var FEATURE_PATH = /^docs\/features\/([a-z0-9][a-z0-9-]*)\.md$/;
 var isFeaturePath = (path) => FEATURE_PATH.test(path);
 var featureSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 var LIST_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$/;
-var PLANNED = /\s*\((?:planned|not built yet)\)\s*$/i;
-var SYMBOL = /`([^`]+)`/;
-var itemsOf = (text) => text.split(/\r?\n/).flatMap((line) => {
-  const item = LIST_ITEM.exec(line)?.[1];
-  return item === void 0 ? [] : [item];
-});
 function bodyRange(headings, at, lineCount) {
   const heading = headings[at];
   if (heading === void 0) return [0, 0];
   const next = headings.slice(at + 1).find((other) => other.level <= heading.level);
   return [heading.line, next === void 0 ? lineCount : next.line - 1];
 }
+
+// packages/documents/src/flows.ts
+var PLANNED = /\s*\((?:planned|not built yet)\)\s*$/i;
+var SYMBOL = /`([^`]+)`/;
+function idSlug(name) {
+  if (!new RegExp("(?![a-z])\\p{L}", "iu").test(name)) return featureSlug(name);
+  return name.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+}
 function stepOfItem(item) {
   const name = item.replace(PLANNED, "").replace(/`[^`]*`/g, "").replace(/\s+/g, " ").trim();
-  if (featureSlug(name) === "") return null;
+  if (idSlug(name) === "") return null;
   return { name, planned: PLANNED.test(item), symbol: SYMBOL.exec(item)?.[1] ?? null };
 }
-function featureFlows(content) {
+var FENCE2 = /^\s*(`{3,}|~{3,})/;
+var INDENTED = /^\s+\S/;
+var OWN_BLOCK = /^(?:#|>|\||(?:[-*_]\s*){3,}$)/;
+function belongsTo(step, line, after) {
+  if (INDENTED.test(line)) return true;
+  if (line.trim() === "") return INDENTED.test(after.find((next) => next.trim() !== "") ?? "");
+  const wraps = (step.at(-1) ?? "").trim() !== "";
+  return wraps && !OWN_BLOCK.test(line) && !LIST_ITEM.test(line) && !FENCE2.test(line);
+}
+var closes = (line, fence) => line.trim().startsWith(fence) && line.trim().replaceAll(fence.charAt(0), "") === "";
+function flowParts(lines) {
+  const steps = [];
+  let gap = [];
+  const gaps = [gap];
+  let step = null;
+  let fence = null;
+  for (const [at, line] of lines.entries()) {
+    if (fence !== null) {
+      ;
+      (step ?? gap).push(line);
+      if (closes(line, fence)) fence = null;
+      continue;
+    }
+    const item = LIST_ITEM.exec(line)?.[1];
+    if (item !== void 0 && stepOfItem(item) !== null) {
+      step = [line];
+      gap = [];
+      steps.push(step);
+      gaps.push(gap);
+      continue;
+    }
+    if (step !== null && !belongsTo(step, line, lines.slice(at + 1))) step = null;
+    (step ?? gap).push(line);
+    fence = FENCE2.exec(line)?.[1] ?? null;
+  }
+  return { steps, gaps };
+}
+function flowSections(content) {
   const lines = content.split(/\r?\n/);
   const headings = outlineOf(content);
-  const flows = headings.findIndex((heading) => heading.level === 2 && heading.title.toLowerCase() === "flows");
-  if (flows === -1) return [];
-  const [from, to] = bodyRange(headings, flows, lines.length);
+  const at = headings.findIndex((heading) => heading.level === 2 && heading.title.toLowerCase() === "flows");
+  if (at === -1) return null;
+  const [from, to] = bodyRange(headings, at, lines.length);
   const own = headings.filter((heading) => heading.level === 3 && heading.line > from && heading.line <= to);
-  return own.flatMap((heading, index) => {
-    const id = featureSlug(heading.title);
+  const sections = own.map((heading, index) => ({
+    title: heading.title,
+    lines: lines.slice(heading.line - 1, (own[index + 1]?.line ?? to + 1) - 1)
+  }));
+  const preamble = lines.slice(from, (own[0]?.line ?? to + 1) - 1);
+  return { lines, from, to, preamble, sections };
+}
+function featureFlows(content) {
+  return (flowSections(content)?.sections ?? []).flatMap((section) => {
+    const id = idSlug(section.title);
     if (id === "") return [];
-    const end = (own[index + 1]?.line ?? to + 1) - 1;
-    const steps = itemsOf(lines.slice(heading.line, end).join("\n"));
     const seen = /* @__PURE__ */ new Map();
-    return [
-      {
-        id,
-        name: heading.title,
-        steps: steps.flatMap((item) => {
-          const step = stepOfItem(item);
-          if (step === null) return [];
-          const base = featureSlug(step.name);
-          const count = seen.get(base) ?? 0;
-          seen.set(base, count + 1);
-          return [{ id: `${id}/${count === 0 ? base : `${base}-${count}`}`, ...step }];
-        })
-      }
-    ];
+    const steps = flowParts(section.lines.slice(1)).steps.flatMap(([first = ""]) => {
+      const step = stepOfItem(LIST_ITEM.exec(first)?.[1] ?? "");
+      if (step === null) return [];
+      const base = idSlug(step.name);
+      const count = seen.get(base) ?? 0;
+      seen.set(base, count + 1);
+      return [{ id: `${id}/${count === 0 ? base : `${base}-${count}`}`, ...step }];
+    });
+    return [{ id, name: section.title, steps }];
   });
 }
 
