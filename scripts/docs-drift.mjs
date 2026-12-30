@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // VENDORED. Generated from zimablue-io/moralo (scripts/docs-drift.mjs with packages/documents and packages/runner/src/docs-check.ts). Never edit this file: change it in moralo and run `pnpm vendor:docs-drift <this repository>` there.
-// body-sha256: c74bb434c5bf5a86095b6ef0ef7cf85dda59ed249bb51ede66fdafd0a5c55264
+// body-sha256: 1c9e5c68deab5df1ff2c2d37f6622db1815241db289e13f8e679122957def8fe
 
 
 // scripts/docs-drift.mjs
@@ -147,11 +147,11 @@ function outlineOf(text) {
 var FEATURE_PATH = /^docs\/features\/([a-z0-9][a-z0-9-]*)\.md$/;
 var isFeaturePath = (path) => FEATURE_PATH.test(path);
 var featureSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-var ITEM = /^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$/;
+var LIST_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$/;
 var PLANNED = /\s*\((?:planned|not built yet)\)\s*$/i;
 var SYMBOL = /`([^`]+)`/;
 var itemsOf = (text) => text.split(/\r?\n/).flatMap((line) => {
-  const item = ITEM.exec(line)?.[1];
+  const item = LIST_ITEM.exec(line)?.[1];
   return item === void 0 ? [] : [item];
 });
 function bodyRange(headings, at, lineCount) {
@@ -159,6 +159,11 @@ function bodyRange(headings, at, lineCount) {
   if (heading === void 0) return [0, 0];
   const next = headings.slice(at + 1).find((other) => other.level <= heading.level);
   return [heading.line, next === void 0 ? lineCount : next.line - 1];
+}
+function stepOfItem(item) {
+  const name = item.replace(PLANNED, "").replace(/`[^`]*`/g, "").replace(/\s+/g, " ").trim();
+  if (featureSlug(name) === "") return null;
+  return { name, planned: PLANNED.test(item), symbol: SYMBOL.exec(item)?.[1] ?? null };
 }
 function featureFlows(content) {
   const lines = content.split(/\r?\n/);
@@ -178,14 +183,12 @@ function featureFlows(content) {
         id,
         name: heading.title,
         steps: steps.flatMap((item) => {
-          const planned = PLANNED.test(item);
-          const symbol = SYMBOL.exec(item)?.[1] ?? null;
-          const name = item.replace(PLANNED, "").replace(/`[^`]*`/g, "").replace(/\s+/g, " ").trim();
-          const base = featureSlug(name);
-          if (base === "") return [];
+          const step = stepOfItem(item);
+          if (step === null) return [];
+          const base = featureSlug(step.name);
           const count = seen.get(base) ?? 0;
           seen.set(base, count + 1);
-          return [{ id: `${id}/${count === 0 ? base : `${base}-${count}`}`, name, planned, symbol }];
+          return [{ id: `${id}/${count === 0 ? base : `${base}-${count}`}`, ...step }];
         })
       }
     ];
