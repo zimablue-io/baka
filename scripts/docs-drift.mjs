@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // VENDORED. Generated from zimablue-io/moralo (scripts/docs-drift.mjs with packages/documents and packages/runner/src/docs-check.ts). Never edit this file: change it in moralo and run `pnpm vendor:docs-drift <this repository>` there.
-// body-sha256: c4ff1bcd6a40c97b1b3654114d7b41cc66e32cdb47027a7ec5f262f82d1b7090
+// body-sha256: aea12d6a28f6b30f34cf9806e12cc7baed7fd8c948c399ddc2fd146a28a63fb1
 
 
 // scripts/docs-drift.mjs
@@ -147,6 +147,10 @@ function outlineOf(text) {
 var FEATURE_PATH = /^docs\/features\/([a-z0-9][a-z0-9-]*)\.md$/;
 var isFeaturePath = (path) => FEATURE_PATH.test(path);
 var featureSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+function idSlug(name) {
+  if (!new RegExp("(?![a-z])\\p{L}", "iu").test(name)) return featureSlug(name);
+  return name.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+}
 var LIST_ITEM = /^\s*(?:[-*+]|\d+[.)])\s+(.*\S)\s*$/;
 function bodyRange(headings, at, lineCount) {
   const heading = headings[at];
@@ -158,10 +162,6 @@ function bodyRange(headings, at, lineCount) {
 // packages/documents/src/flows.ts
 var PLANNED = /\s*\((?:planned|not built yet)\)\s*$/i;
 var SYMBOL = /`([^`]+)`/;
-function idSlug(name) {
-  if (!new RegExp("(?![a-z])\\p{L}", "iu").test(name)) return featureSlug(name);
-  return name.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
-}
 function stepOfItem(item) {
   const name = item.replace(PLANNED, "").replace(/`[^`]*`/g, "").replace(/\s+/g, " ").trim();
   if (idSlug(name) === "") return null;
